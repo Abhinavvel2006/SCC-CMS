@@ -1,0 +1,227 @@
+<?php
+
+function template_route(string $name, array $args = []): string
+{
+    $base = defined('APP_BASE') ? APP_BASE : '';
+    $routes = [
+        'index' => $base . '/',
+        'admission' => $base . '/admission',
+        'student_login_page' => $base . '/student-login',
+        'student_profile_page' => $base . '/student',
+        'student_logout' => $base . '/student-logout',
+        'admin_login_page' => $base . '/admin-login',
+        'admin_dashboard' => $base . '/admin',
+        'admin_logout' => $base . '/admin_logout',
+        'admin_student_admission_page' => $base . '/student_admission',
+        'admin_accept_application_page' => $base . '/admin/applications/' . ($args['application_id'] ?? '') . '/accept',
+        'admin_reject_application_page' => $base . '/admin/applications/' . ($args['application_id'] ?? '') . '/reject',
+        'admin_student_edit_page' => $base . '/admin/students/' . ($args['student_id'] ?? '') . '/edit',
+        'admin_student_update_page' => $base . '/admin/students/' . ($args['student_id'] ?? '') . '/update',
+        'admin_student_discontinue_page' => $base . '/admin/students/' . ($args['student_id'] ?? '') . '/discontinue',
+        'static' => $base . '/static/' . ltrim($args['filename'] ?? '', '/'),
+    ];
+
+    $path = $routes[$name] ?? '/';
+    if ($name === 'admin_dashboard' && !empty($args['section'])) {
+        $path .= '?section=' . urlencode((string) $args['section']);
+    }
+    return $path;
+}
+
+function template_resolve($context, string $expression)
+{
+    $expression = trim($expression);
+    if ($expression === 'True') {
+        return true;
+    }
+    if ($expression === 'False') {
+        return false;
+    }
+    if (preg_match('/^([\'"])(.*)\1$/s', $expression, $match)) {
+        return $match[2];
+    }
+    if (preg_match('/^([\w.]+)\s+or\s+(.*)$/', $expression, $match)) {
+        $value = template_resolve($context, $match[1]);
+        return $value ?: template_resolve($context, $match[2]);
+    }
+    $expression = preg_replace('/\|string$/', '', trim($expression));
+
+    if (str_contains($expression, '[') && preg_match('/^([A-Za-z_]\w*)\[([\'"])(.*)\2\]$/', $expression, $match)) {
+        $root = $context[$match[1]] ?? null;
+        return is_array($root) ? ($root[$match[3]] ?? null) : null;
+    }
+
+    $parts = explode('.', $expression);
+    $value = $context;
+    foreach ($parts as $part) {
+        if (is_array($value) && array_key_exists($part, $value)) {
+            $value = $value[$part];
+        } elseif (is_object($value) && property_exists($value, $part)) {
+            $value = $value->$part;
+        } else {
+            $value = null;
+            break;
+        }
+    }
+    return $value;
+}
+
+function template_value($context, string $expression): string
+{
+    $expression = trim($expression);
+    if (preg_match('/^url_for\((.+)\)$/', $expression, $match)) {
+        $arguments = template_url_args($match[1], $context);
+        return template_route($arguments['_name'], $arguments);
+    }
+    return (string) template_resolve($context, $expression);
+}
+
+function template_url_args(string $source, array $context): array
+{
+    $source = trim($source);
+    if (!preg_match('/^([\'"])(.*?)\1/', $source, $nameMatch)) {
+        return ['_name' => 'index'];
+    }
+    $name = $nameMatch[2];
+    $args = ['_name' => $name];
+
+    if (preg_match_all('/([A-Za-z_]\w*)\s*=\s*([\'"])(.*?)\2/', substr($source, strlen($nameMatch[0])), $matches, PREG_SET_ORDER)) {
+        foreach ($matches as $match) {
+            $args[$match[1]] = $match[3];
+        }
+    }
+    return $args;
+}
+
+function template_evaluate(array $context, string $expression): bool
+{
+    $expression = trim(preg_replace('/\|string$/', '', $expression));
+    if (str_contains(strtolower($expression), ' or ')) {
+        foreach (preg_split('/\s+or\s+/i', $expression) as $part) {
+            if (template_evaluate($context, $part)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    if (str_contains(strtolower($expression), ' and ')) {
+        foreach (preg_split('/\s+and\s+/i', $expression) as $part) {
+            if (!template_evaluate($context, $part)) {
+                return false;
+            }
+        }
+        return true;
+    }
+    foreach (['==', '!='] as $operator) {
+        if (str_contains($expression, $operator)) {
+            [$left, $right] = array_map('trim', explode($operator, $expression, 2));
+            $leftValue = template_resolve($context, $left);
+            $rightValue = template_resolve($context, $right);
+            return $operator === '==' ? $leftValue == $rightValue : $leftValue != $rightValue;
+        }
+    }
+    return (bool) template_resolve($context, $expression);
+}
+
+function template_process(string $text, array $context): string
+{
+    while (preg_match('/\{%\s*for\s+([A-Za-z_]\w*)\s+in\s+([A-Za-z_][\w.]*)\s*%\}/', $text, $match, PREG_OFFSET_CAPTURE)) {
+        $tagStart = $match[0][1];
+        $tagText = $match[0][0];
+        $end = template_find_tag($text, '{% endfor %}', $tagStart + strlen($tagText));
+        if ($end === null) {
+            break;
+        }
+        $bodyStart = $tagStart + strlen($tagText);
+        $body = substr($text, $bodyStart, $end - $bodyStart);
+        $itemName = $match[1][0];
+        $collectionName = $match[2][0];
+        $collection = template_resolve($context, $collectionName);
+        $rendered = '';
+        if (is_array($collection)) {
+            $loopIndex = 0;
+            foreach ($collection as $item) {
+                $loopIndex++;
+                $child = $context;
+                $child[$itemName] = $item;
+                $child['loop'] = ['index' => $loopIndex];
+                $rendered .= template_process($body, $child);
+            }
+        }
+        $text = substr($text, 0, $tagStart) . $rendered . substr($text, $end + strlen('{% endfor %}'));
+    }
+
+    while (preg_match('/\{%\s*if\s+(.+?)\s*%\}/s', $text, $match, PREG_OFFSET_CAPTURE)) {
+        $tagStart = $match[0][1];
+        $tagText = $match[0][0];
+        $expression = $match[1][0];
+        $end = template_find_if($text, $tagStart + strlen($tagText));
+        if ($end === null) {
+            break;
+        }
+        $body = substr($text, $tagStart + strlen($tagText), $end['end'] - $tagStart - strlen($tagText));
+        $elseBody = '';
+        if ($end['else'] !== null) {
+            $elseBody = substr($text, $end['else'] + strlen('{% else %}'), $end['end'] - $end['else'] - strlen('{% else %}'));
+            $body = substr($text, $tagStart + strlen($tagText), $end['else'] - $tagStart - strlen($tagText));
+        }
+        $rendered = template_evaluate($context, $expression) ? template_process($body, $context) : template_process($elseBody, $context);
+        $text = substr($text, 0, $tagStart) . $rendered . substr($text, $end['end'] + strlen('{% endif %}'));
+    }
+
+    $text = preg_replace('/\{%[^%]*%\}/', '', $text);
+    $text = preg_replace_callback('/\{\{\s*(.*?)\s*\}\}/s', function ($match) use ($context) {
+        return e(template_value($context, $match[1]));
+    }, $text);
+    return $text;
+}
+
+function template_find_tag(string $text, string $tag, int $offset): ?int
+{
+    $position = strpos($text, $tag, $offset);
+    return $position === false ? null : $position;
+}
+
+function template_find_if(string $text, int $offset): ?array
+{
+    $depth = 1;
+    $else = null;
+    $position = $offset;
+    while (preg_match('/\{%\s*(if\b|endif|else)\b[^%]*%\}/', substr($text, $position), $match, PREG_OFFSET_CAPTURE)) {
+        $tag = $match[0][0];
+        $tagOffset = $position + $match[0][1];
+        if (preg_match('/\{%\s*if\b/', $tag)) {
+            $depth++;
+        } elseif (preg_match('/\{%\s*else\s*%\}/', $tag) && $depth === 1) {
+            $else = $tagOffset;
+        } elseif (preg_match('/\{%\s*endif\s*%\}/', $tag)) {
+            $depth--;
+            if ($depth === 0) {
+                return ['end' => $tagOffset, 'else' => $else];
+            }
+        }
+        $position = $tagOffset + strlen($tag);
+    }
+    return null;
+}
+
+function render_template(string $path, array $context = []): void
+{
+    $template = file_get_contents($path);
+    if ($template === false) {
+        http_response_code(500);
+        echo 'Template could not be loaded.';
+        return;
+    }
+
+    if (str_contains($template, '{% with messages')) {
+        $template = str_replace(
+            "{% with messages = get_flashed_messages(with_categories=true) %}",
+            "{% if flashes %}",
+            $template
+        );
+        $template = str_replace("{% endwith %}", "{% endif %}", $template);
+    }
+
+    echo template_process($template, $context);
+}
