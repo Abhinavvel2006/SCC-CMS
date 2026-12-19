@@ -474,10 +474,15 @@ if ($path === '/leadership' && $method === 'GET') {
     $desks = [
         'principal' => [
             'title' => "Principal's Desk",
-            'subtitle' => 'College Leadership',
-            'name' => 'Principal’s Office',
-            'initials' => 'PR',
-            'body' => 'This local page introduces the Principal’s Desk. Current officeholder details and approved notices have not been added to this project.',
+            'subtitle' => 'Department of English & Centre for Research',
+            'name' => 'Dr. J. G. Duresh · Principal-in-Charge',
+            'initials' => 'JD',
+            'photo' => 'images/principal-jg-duresh.jpg',
+            'message_paragraphs' => [
+                'Dr. J. G. Duresh is a distinguished academician and educational administrator associated with the Department of English and Centre for Research at Scott Christian College (Autonomous), Nagercoil. His career has been marked by dedicated teaching, sustained research and active intellectual engagement.',
+                'He is guided by the institution’s motto, “The Truth Shall Make You Free,” and its vision of liberal Christian education focused on academic excellence, moral integrity, critical thinking and holistic development.',
+                'As Principal-in-Charge, Dr. Duresh upholds the institution’s commitment to academic quality, ethical formation, research and social service, providing leadership that honours the College’s past, strengthens its present and inspires its future while responding thoughtfully to the evolving needs of contemporary higher education.',
+            ],
         ],
         'chairman' => [
             'title' => "Chairman's Desk",

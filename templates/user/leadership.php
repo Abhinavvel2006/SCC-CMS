@@ -36,11 +36,24 @@
 
         <section class="responsive-page-content">
             <article class="desk-profile-card">
+                {% if desk.photo %}
+                <img class="desk-avatar-photo" src="{{ url_for('static', filename=desk.photo) }}" alt="Portrait of {{ desk.name }}">
+                {% else %}
                 <div class="desk-avatar">{{ desk.initials }}</div>
+                {% endif %}
                 <div>
                     <span class="responsive-eyebrow">{{ desk.name }}</span>
                     <h2>{{ desk.title }}</h2>
+                    {% if desk.message_paragraphs %}
+                    <h3 class="desk-message-heading">Principal's message</h3>
+                    <div class="desk-message-copy">
+                        {% for paragraph in desk.message_paragraphs %}
+                        <p>{{ paragraph }}</p>
+                        {% endfor %}
+                    </div>
+                    {% else %}
                     <p>{{ desk.body }}</p>
+                    {% endif %}
                 </div>
             </article>
             <a class="btn btn-primary" href="{{ url_for('home_section', section='contact') }}">Contact the college</a>

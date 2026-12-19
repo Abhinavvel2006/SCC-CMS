@@ -435,10 +435,10 @@
                         <article class="panel panel-primary leadership-card">
                             <div class="panel-heading"><strong>Principal Desk</strong></div>
                             <div class="panel-body">
-                                <div class="leadership-avatar">SP</div>
-                                <h3>Principal</h3>
-                                <p>This local overview does not include the current officeholder message or records.</p>
-                                <a href="{{ url_for('leadership_page', desk='principal') }}">Principal’s Desk overview</a>
+                                <img class="leadership-avatar-photo" src="{{ url_for('static', filename='images/principal-jg-duresh.jpg') }}" alt="Portrait of Dr. J. G. Duresh">
+                                <h3>Dr. J. G. Duresh</h3>
+                                <p>Principal-in-Charge. Read his message on academic quality, research, ethical formation and social service.</p>
+                                <a href="{{ url_for('leadership_page', desk='principal') }}">Read the Principal’s message</a>
                             </div>
                         </article>
                     </div>
