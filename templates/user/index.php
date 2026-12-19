@@ -12,6 +12,14 @@
 </head>
 
 <body>
+    <div class="reference-news-strip">
+        <div class="container-fluid">
+            <div class="reference-news-label">News:</div>
+            <div class="reference-news-link">
+                <a href="#admissions" onclick="showSection('admissions')">Admissions Open for 2026-2027 - Apply Today</a>
+            </div>
+        </div>
+    </div>
     <nav class="navbar navbar-inverse">
         <div class="container-fluid">
             <div class="navbar-header">
@@ -55,11 +63,41 @@
                 <ul class="nav navbar-nav navbar-right">
                     <li><a href="#home" onclick="showSection('home')"><span class="glyphicon glyphicon-home"></span>
                             Home</a></li>
-                    <li><a href="#about" onclick="showSection('about')">About</a></li>
+                    <li><a href="#about" onclick="showSection('about')">About Us</a></li>
+                    <li><a href="#leadership" onclick="showSection('leadership')">Leadership</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Administration <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#administration" onclick="showSection('administration')">Governing Body</a></li>
+                            <li><a href="#administration" onclick="showSection('administration')">Academic Council</a></li>
+                            <li><a href="#administration" onclick="showSection('administration')">Board of Studies</a></li>
+                            <li><a href="#administration" onclick="showSection('administration')">Finance Committee</a></li>
+                            <li><a href="#administration" onclick="showSection('administration')">Committees</a></li>
+                            <li><a href="#administration" onclick="showSection('administration')">Bursar's Desk</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Academics <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#programs" onclick="showSection('programs')">Programmes</a></li>
+                            <li><a href="#programs" onclick="showSection('programs')">Departments</a></li>
+                            <li><a href="#research" onclick="showSection('research')">Research</a></li>
+                            <li><a href="#calendar" onclick="showSection('calendar')">Academic Calendar</a></li>
+                        </ul>
+                    </li>
                     <li><a href="#admissions" onclick="showSection('admissions')">Admissions</a></li>
-                    <li><a href="#programs" onclick="showSection('programs')">Programmes</a></li>
-                    <li><a href="#login" onclick="showSection('login')">Student Login</a></li>
-                    <li><a href="#contact" onclick="showSection('contact')">Contact</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Examinations <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#examinations" onclick="showSection('examinations')">Results</a></li>
+                            <li><a href="#examinations" onclick="showSection('examinations')">Hall Tickets & Notices</a></li>
+                            <li><a href="#examinations" onclick="showSection('examinations')">Old Question Papers</a></li>
+                            <li><a href="#examinations" onclick="showSection('examinations')">Examination Statutes</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/student-login">Student Login</a></li>
+                    <li><a href="/staff-login">Staff Login</a></li>
+                    <li><a href="#contact" onclick="showSection('contact')">Contact Us</a></li>
                 </ul>
             </div>
         </div>
@@ -145,28 +183,22 @@
 
                             <div class="carousel-inner">
                                 <div class="item active">
-                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxSla5WpPMuDIQPP3Uyctx3CAtVLF9i7KjH5FrMpTmyw&s=10"
-                                        alt="College Main Building">
+                                    <img src="{{ url_for('static', filename='images/campus-event-1.jpg') }}" alt="College campus event">
                                 </div>
                                 <div class="item">
-                                    <img src="https://www.collegebatch.com/static/clg-gallery/scott-christian-college-kanyakumari-341879.webp"
-                                        alt="Campus Grounds">
+                                    <img src="{{ url_for('static', filename='images/campus-event-2.jpg') }}" alt="Campus programme">
                                 </div>
                                 <div class="item">
-                                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1100&h=400&fit=crop"
-                                        alt="College Library">
+                                    <img src="{{ url_for('static', filename='images/campus-event-3.jpg') }}" alt="College ceremony">
                                 </div>
                                 <div class="item">
-                                    <img src="https://www.collegebatch.com/static/clg-gallery/scott-christian-college-kanyakumari-341877.webp"
-                                        alt="Computer Lab">
+                                    <img src="{{ url_for('static', filename='images/campus-event-4.jpg') }}" alt="College gathering">
                                 </div>
                                 <div class="item">
-                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSy0iJFUNK0myzy66HMCmGMDfYQ3gG5uD9cGseeu0ZIilNTzLORIzOWs7Av&s=10"
-                                        alt="Sports Ground">
+                                    <img src="{{ url_for('static', filename='images/campus-event-5.jpg') }}" alt="Campus activity">
                                 </div>
                                 <div class="item">
-                                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1100&h=400&fit=crop"
-                                        alt="Graduation Day">
+                                    <img src="{{ url_for('static', filename='images/campus-event-6.jpg') }}" alt="Graduation event">
                                 </div>
                             </div>
 
@@ -203,6 +235,79 @@
                                 <p><strong>Campus:</strong> 43 Acres</p>
                                 <button class="btn btn-primary btn-block"
                                     onclick="showSection('admissions')">Admissions</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row home-reference-content">
+                    <div class="col-md-4">
+                        <div class="panel panel-default reference-alumni">
+                            <div class="panel-heading"><strong>Notable Alumni</strong></div>
+                            <div class="panel-body">
+                                <article class="alumni-feature">
+                                    <div class="alumni-avatar">ER</div>
+                                    <div>
+                                        <h4>Sri. E. Jacob R. Daniel</h4>
+                                        <p>Retired Judge and distinguished Scott Christian College alumnus.</p>
+                                    </div>
+                                </article>
+                                <article class="alumni-feature">
+                                    <div class="alumni-avatar">BJ</div>
+                                    <div>
+                                        <h4>Dr. B. Ajayan Vinu</h4>
+                                        <p>Professor, University of Newcastle, Australia.</p>
+                                    </div>
+                                </article>
+                                <article class="alumni-feature">
+                                    <div class="alumni-avatar">RR</div>
+                                    <div>
+                                        <h4>Sri. Ranjan Roy Daniel</h4>
+                                        <p>Indian physicist and former Director, Tata Institute of Fundamental Research.</p>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="panel panel-default reference-events">
+                            <div class="panel-heading"><strong>News and Events</strong></div>
+                            <div class="panel-body">
+                                <div class="reference-events-marquee">
+                                    {% if college_updates %}
+                                    {% for update in college_updates %}
+                                    <div class="reference-event">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                        <div>
+                                            <small class="update-category">{{ update.category }}</small>
+                                            <h4>{{ update.title }}</h4>
+                                            <p>{{ update.details }}</p>
+                                            {% if update.link_url %}
+                                            <a href="{{ update.link_url }}" target="_blank" rel="noopener">Open Notice</a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                    {% else %}
+                                    <div class="reference-event">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                        <div>
+                                            <small class="update-category">Admissions</small>
+                                            <h4>Admissions 2026-2027</h4>
+                                            <p>Applications are open for undergraduate and postgraduate programmes.</p>
+                                            <a href="#admissions" onclick="showSection('admissions')">View admission details</a>
+                                        </div>
+                                    </div>
+                                    <div class="reference-event">
+                                        <span class="glyphicon glyphicon-book"></span>
+                                        <div>
+                                            <small class="update-category">Event</small>
+                                            <h4>Academic Seminar</h4>
+                                            <p>Academic seminars and student-focused programmes are conducted throughout the year.</p>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -266,7 +371,95 @@
                     </div>
                 </div>
 
-                <button class="btn btn-primary program-btn" onclick="showSection('programs')" style="margin-left: 400px">View Programs</button>
+                <div class="text-center">
+                    <button class="btn btn-primary program-btn" onclick="showSection('programs')">View Programs</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="leadership" class="section">
+            <div class="container">
+                <div class="page-header">
+                    <h1>College Leadership</h1>
+                    <p class="lead">Leadership dedicated to academic excellence and holistic student development.</p>
+                </div>
+                <div class="row leadership-grid">
+                    <div class="col-md-6">
+                        <article class="panel panel-primary leadership-card">
+                            <div class="panel-heading"><strong>Chairman Desk</strong></div>
+                            <div class="panel-body">
+                                <div class="leadership-avatar">SC</div>
+                                <h3>Chairman</h3>
+                                <p>Guiding the institution with a vision rooted in Christian values, academic
+                                    responsibility, social service, and the continuous advancement of higher education.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-md-6">
+                        <article class="panel panel-primary leadership-card">
+                            <div class="panel-heading"><strong>Principal Desk</strong></div>
+                            <div class="panel-body">
+                                <div class="leadership-avatar">SP</div>
+                                <h3>Principal</h3>
+                                <p>Committed to creating an inclusive learning environment, empowering faculty,
+                                    strengthening research, and preparing students for responsible leadership.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="administration" class="section">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Administration</h1>
+                    <p class="lead">College governance, committees and institutional administration.</p>
+                </div>
+                <div class="row local-content-grid">
+                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-user"></span><h3>Governing Body</h3><p>Institutional oversight and policy direction.</p></article></div>
+                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-education"></span><h3>Academic Council</h3><p>Academic standards, curricula and programme governance.</p></article></div>
+                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-list-alt"></span><h3>Board of Studies</h3><p>Department-level syllabus and academic planning.</p></article></div>
+                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-piggy-bank"></span><h3>Finance Committee</h3><p>Budget planning, accounts and financial controls.</p></article></div>
+                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-ok-circle"></span><h3>College Committees</h3><p>Grievance, anti-ragging, internal complaints and student support.</p></article></div>
+                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-briefcase"></span><h3>Bursar's Desk</h3><p>Student fee and bursary administration.</p></article></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="research" class="section">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Research and Innovation</h1>
+                    <p class="lead">Research projects, laboratories and innovation activities.</p>
+                </div>
+                <div class="row">
+                    <div class="col-md-7">
+                        <div class="panel panel-primary"><div class="panel-heading"><strong>Research at Scott</strong></div><div class="panel-body"><p>Explore departmental research, funded projects, postgraduate study and innovation-led learning in a supportive academic environment.</p></div></div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="panel panel-default"><div class="panel-heading"><strong>Research Resources</strong></div><ul class="list-group"><li class="list-group-item">Research laboratories</li><li class="list-group-item">Department projects</li><li class="list-group-item">Institution innovation activities</li><li class="list-group-item">Academic collaborations</li></ul></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="calendar" class="section">
+            <div class="container">
+                <div class="page-header"><h1>Academic Calendar</h1></div>
+                <div class="panel panel-primary"><div class="panel-heading"><strong>Academic Year 2026-2027</strong></div><div class="panel-body"><p>For semester dates, examination schedules and holidays, refer to notices published by the College Office and the latest update posted on the CMS home page.</p><button class="btn btn-primary" onclick="showSection('home')">View Latest Notices</button></div></div>
+            </div>
+        </section>
+
+        <section id="examinations" class="section">
+            <div class="container">
+                <div class="page-header"><h1>Examinations</h1><p class="lead">Results, hall tickets, question papers and examination information.</p></div>
+                <div class="row local-content-grid">
+                    <div class="col-md-6"><article class="local-info-card"><span class="glyphicon glyphicon-check"></span><h3>Semester Results</h3><p>Published results and revaluation notices are available in the CMS news panel.</p></article></div>
+                    <div class="col-md-6"><article class="local-info-card"><span class="glyphicon glyphicon-credit-card"></span><h3>Hall Tickets</h3><p>Hall-ticket announcements are displayed with download information in News and Events.</p></article></div>
+                    <div class="col-md-6"><article class="local-info-card"><span class="glyphicon glyphicon-file"></span><h3>Old Question Papers</h3><p>Contact the department or examination office for programme-specific question papers.</p></article></div>
+                    <div class="col-md-6"><article class="local-info-card"><span class="glyphicon glyphicon-book"></span><h3>Examination Statutes</h3><p>Examination rules and ordinances are maintained by the College Office.</p></article></div>
+                </div>
             </div>
         </section>
 
@@ -452,7 +645,7 @@
                                 <li class="list-group-item">B.Sc - Physics</li>
                                 <li class="list-group-item">B.Sc - Chemistry</li>
                                 <li class="list-group-item">B.Sc - Mathematics</li>
-                                <li class="list-group-item">B.Sc - Biotony</li>
+                                <li class="list-group-item">B.Sc - Botany</li>
                                 <li class="list-group-item">B.A - Tamil</li>
                                 <li class="list-group-item">B.A - English</li>
                                 <li class="list-group-item">B.A - History</li>
@@ -473,7 +666,7 @@
                                 <li class="list-group-item">M.Sc - Physics</li>
                                 <li class="list-group-item">M.Sc - Chemistry</li>
                                 <li class="list-group-item">M.Sc - Mathematics</li>
-                                <li class="list-group-item">M.Sc - Biotony</li>
+                                <li class="list-group-item">M.Sc - Botany</li>
                                 <li class="list-group-item">M.A - Tamil</li>
                                 <li class="list-group-item">M.A - English</li>
                                 <li class="list-group-item">M.A - History</li>
@@ -483,7 +676,7 @@
                     <div class="col-md-4">
                         <div class="panel panel-success">
                             <div class="panel-heading">
-                                <h3 class="panel-title">Doctoral Programmes(Ph.D)</h3>
+                                <h3 class="panel-title">Doctoral Programmes (Ph.D.)</h3>
                             </div>
                             <ul class="list-group">
                                 <li class="list-group-item">Economics</li>
@@ -508,20 +701,16 @@
                         <div id="programCarousel" class="carousel slide" data-ride="carousel">
                             <div class="carousel-inner">
                                 <div class="item active">
-                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxSla5WpPMuDIQPP3Uyctx3CAtVLF9i7KjH5FrMpTmyw&s=10"
-                                        alt="College">
+                                    <img src="{{ url_for('static', filename='images/campus-event-5.jpg') }}" alt="Campus activity">
                                 </div>
                                 <div class="item">
-                                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1100&h=400&fit=crop"
-                                        alt="Computer Lab">
+                                    <img src="{{ url_for('static', filename='images/campus-event-6.jpg') }}" alt="Campus programme">
                                 </div>
                                 <div class="item">
-                                    <img src="https://www.collegebatch.com/static/clg-gallery/scott-christian-college-kanyakumari-341879.webp"
-                                        alt="Campus">
+                                    <img src="{{ url_for('static', filename='images/campus-event-7.jpg') }}" alt="College gathering">
                                 </div>
                                 <div class="item">
-                                    <img src="https://www.collegebatch.com/static/clg-gallery/scott-christian-college-kanyakumari-341877.webp"
-                                        alt="Campus Grounds">
+                                    <img src="{{ url_for('static', filename='images/campus-event-8.jpg') }}" alt="Campus ceremony">
                                 </div>
                             </div>
 
@@ -548,13 +737,17 @@
             </div>
             {% endif %}
             <div class="container">
-                <div class="row">
-                    <div class="col-md-4 col-md-offset-4">
+                <div class="portal-login-heading text-center">
+                    <span class="portal-eyebrow">Secure College Portal</span>
+                    <h1>Choose Your Login</h1>
+                    <p>Access the student or staff portal.</p>
+                </div>
+                <div class="row portal-login-grid">
+                    <div class="col-md-6">
                         <div class="panel panel-primary login-panel">
                             <div class="panel-heading text-center">
                                 <h3 class="panel-title">Student Portal Login</h3>
                             </div>
-
                             <div class="panel-body">
                                 <form method="POST" action="/student-login">
                                     <div class="form-group">
@@ -562,11 +755,10 @@
                                         <div class="input-group">
                                             <span class="input-group-addon"><span
                                                     class="glyphicon glyphicon-user"></span></span>
-                                            <input type="text" class="form-control" placeholder="Student ID or phone"
+                                            <input type="text" class="form-control" placeholder="Student ID"
                                                 name="username" required>
                                         </div>
                                     </div>
-
                                     <div class="form-group">
                                         <label>Password</label>
                                         <div class="input-group">
@@ -576,8 +768,35 @@
                                                 placeholder="Date of birth (YYYY-MM-DD)" name="password" required>
                                         </div>
                                     </div>
-
                                     <button type="submit" class="btn btn-primary btn-block">Login</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="panel panel-primary login-panel staff-login-panel">
+                            <div class="panel-heading text-center">
+                                <h3 class="panel-title">Staff Portal Login</h3>
+                            </div>
+                            <div class="panel-body">
+                                <form method="POST" action="/staff-login">
+                                    <div class="form-group">
+                                        <label>Staff Username</label>
+                                        <div class="input-group">
+                                            <span class="input-group-addon"><span class="glyphicon glyphicon-briefcase"></span></span>
+                                            <input type="text" class="form-control" placeholder="Staff username"
+                                                name="staff_username" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Password</label>
+                                        <div class="input-group">
+                                            <span class="input-group-addon"><span class="glyphicon glyphicon-lock"></span></span>
+                                            <input type="password" class="form-control" placeholder="Password"
+                                                name="staff_password" required>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-block">Staff Login</button>
                                 </form>
                             </div>
                         </div>

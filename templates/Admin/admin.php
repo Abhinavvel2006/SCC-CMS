@@ -84,7 +84,10 @@
                             <a href="{{ url_for('admin_dashboard', section='all_student') }}"
                                 class="nav-link {% if section == 'all_student' %}active{% endif %}"
                                 data-target="all_student"><i class="fa-solid fa-user-group"></i>
-                                Admin Students</a>
+                                All Students</a>
+                            <a href="{{ url_for('admin_dashboard', section='college_updates') }}"
+                                class="nav-link {% if section == 'college_updates' %}active{% endif %}">
+                                <i class="fa-solid fa-bullhorn"></i> College Updates</a>
                         </div>
                         <div class="nav-secondary">
                             <a href="#" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
@@ -134,7 +137,12 @@
                         class="nav-link {% if section == 'all_student' %}active{% endif %}" data-target="all_student">
 
                         <i class="fa-solid fa-user-group"></i>
-                        Admin Students
+                        All Students
+                    </a>
+                    <a href="{{ url_for('admin_dashboard', section='college_updates') }}"
+                        class="nav-link {% if section == 'college_updates' %}active{% endif %}">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        College Updates
                     </a>
                     <div class="nav-secondary">
                         <a href="{{ url_for('admin_logout') }}" class="logout-link"><i
@@ -570,6 +578,94 @@
         </div>
     </div>
     {% endfor %}
+
+        <section id="college_updates" class="content-section {% if section == 'college_updates' %}active-section{% endif %}">
+            <main class="main">
+                <div class="page-shell">
+                    <div class="top-strip">
+                        <div class="title-block">
+                            <h2>College News and Updates</h2>
+                            <p>Publish result notices, hall tickets and public announcements</p>
+                        </div>
+                    </div>
+                    <section class="panel update-publisher">
+                        <div class="panel-head">Publish a new update</div>
+                        <div class="panel-body">
+                            <form method="POST" action="/admin/college-updates" class="admission-form-grid">
+                                <div class="field">
+                                    <label>Update Type</label>
+                                    <select name="category" class="form-control">
+                                        <option>News</option>
+                                        <option>Event</option>
+                                        <option>Result</option>
+                                        <option>Hall Ticket</option>
+                                        <option>Admission</option>
+                                        <option>Notice</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label>Title</label>
+                                    <input type="text" name="title" class="form-control" placeholder="Enter update title" required>
+                                </div>
+                                <div class="field full-width">
+                                    <label>Details</label>
+                                    <textarea name="details" class="form-control" rows="3" placeholder="Enter announcement details"></textarea>
+                                </div>
+                                <div class="field full-width">
+                                    <label>Download or Notice Link</label>
+                                    <input type="url" name="link_url" class="form-control" placeholder="https://example.com/notice.pdf">
+                                </div>
+                                <div class="field full-width">
+                                    <button type="submit" class="btn btn-primary">Publish Update</button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                    <section class="panel">
+                        <div class="panel-head">Create Staff Login</div>
+                        <div class="panel-body">
+                            <form method="POST" action="/admin/staff-account" class="admission-form-grid">
+                                <div class="field">
+                                    <label>Staff Name</label>
+                                    <input type="text" name="staff_name" class="form-control" placeholder="Staff member name">
+                                </div>
+                                <div class="field">
+                                    <label>Staff Username</label>
+                                    <input type="text" name="staff_username" class="form-control" placeholder="Username" required>
+                                </div>
+                                <div class="field full-width">
+                                    <label>Password</label>
+                                    <input type="password" name="staff_password" class="form-control" placeholder="Create password" required>
+                                </div>
+                                <div class="field full-width">
+                                    <button type="submit" class="btn btn-primary">Create Staff Account</button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                    <section class="panel">
+                        <div class="panel-head">Published Updates</div>
+                        <div class="panel-body update-list">
+                            {% for update in college_updates %}
+                            <article class="published-update">
+                                <div>
+                                    <span class="update-category">{{ update.category }}</span>
+                                    <h3>{{ update.title }}</h3>
+                                    <p>{{ update.details }}</p>
+                                    {% if update.link_url %}
+                                    <a href="{{ update.link_url }}" target="_blank" rel="noopener">{{ update.link_url }}</a>
+                                    {% endif %}
+                                </div>
+                                <form method="POST" action="/admin/college-updates/{{ update.update_id }}/delete">
+                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                </form>
+                            </article>
+                            {% endfor %}
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </section>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>

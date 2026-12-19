@@ -24,15 +24,22 @@
         <main class="login-main">
             <div class="admin-login-shell">
                 <article class="admin-login-card">
-                    <div class="admin-login-head">
-                        <h2>Admin Login</h2>
+                    <div class="admin-login-brand">
+                        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Scott Christian College">
+                        <div>
+                            <strong>Scott Christian College</strong>
+                            <span>Administration Portal</span>
+                        </div>
                     </div>
-
+                    <div class="admin-login-head">
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to manage admissions and student records.</p>
+                    </div>
                     <div class="admin-login-body">
                         <form id="admin-login-form" class="admin-login-form" method="POST" action="{{ url_for('admin_login_page') }}">
                             <div>
                                 <label for="admin-username">
-                                    Admin Username
+                                    Administrator Username
                                 </label>
                                 <input
                                     id="admin-username"
@@ -56,12 +63,11 @@
                                     required
                                 >
                             </div>
-
                             <button type="submit" class="btn btn-primary">
-                                Login
+                                Secure Login
                             </button>
                         </form>
-
+                        <a class="admin-login-back" href="/">&larr; Back to College Website</a>
                     </div>
                 </article>
             </div>

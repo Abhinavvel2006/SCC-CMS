@@ -362,7 +362,7 @@
                                     <td>{{ student.student_name }}</td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Class NO</th>
+                                    <th scope="row">Class Number</th>
                                     <td>{{ student.class_no }}</td>
                                 </tr>
                                 <tr>
@@ -374,11 +374,11 @@
                                     <td>{{ student.gender }}</td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Dept ID</th>
+                                    <th scope="row">Department ID</th>
                                     <td>{{ student.department_id }}</td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Dept name</th>
+                                    <th scope="row">Department Name</th>
                                     <td>{{ student.department_name }}</td>
                                 </tr>
                                 <tr>

@@ -51,6 +51,47 @@ button {
     transition: all 0.2s ease;
 }
 
+.reference-news-strip {
+    min-height: 34px;
+    background: #f18a00;
+    color: #ffffff;
+}
+
+.reference-news-strip .container-fluid {
+    display: flex;
+    align-items: center;
+    max-width: 1800px;
+    min-height: 34px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+.reference-news-label {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.reference-news-link {
+    min-width: 0;
+    margin-left: 10px;
+    overflow: hidden;
+}
+
+.reference-news-link a {
+    display: block;
+    overflow: hidden;
+    color: #ffffff;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.reference-news-link a:hover,
+.reference-news-link a:focus {
+    color: #ffffff;
+}
+
 .navbar.navbar-inverse {
     background: linear-gradient(135deg, var(--college-blue) 0%, #0e4f8c 55%, var(--college-blue-soft) 100%);
     border: none;
@@ -212,6 +253,27 @@ button {
 .navbar.navbar-inverse .navbar-nav > li > a:focus {
     color: var(--college-blue);
     background: transparent;
+}
+
+.navbar.navbar-inverse .navbar-nav > li.open > a,
+.navbar.navbar-inverse .navbar-nav > li.open > a:hover,
+.navbar.navbar-inverse .navbar-nav > li.open > a:focus {
+    color: var(--college-blue);
+    background: #edf5fc;
+}
+
+.navbar.navbar-inverse .dropdown-menu {
+    min-width: 210px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 14px 34px rgba(7, 36, 66, 0.16);
+}
+
+.navbar.navbar-inverse .dropdown-menu > li > a {
+    padding: 10px 16px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .college-banner {
@@ -561,6 +623,192 @@ button {
     line-height: 1.7;
 }
 
+.home-reference-content {
+    margin-top: 8px;
+}
+
+.reference-alumni,
+.reference-events {
+    min-height: 100%;
+}
+
+.alumni-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 4px 0 16px;
+    animation: alumniHighlight 12s ease-in-out infinite alternate;
+}
+
+.alumni-feature + .alumni-feature {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.alumni-avatar {
+    display: flex;
+    flex: 0 0 52px;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--college-blue);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.alumni-feature h4,
+.reference-event h4 {
+    margin: 0 0 6px;
+    color: var(--college-blue);
+    font-size: 16px;
+}
+
+.alumni-feature p,
+.reference-event p {
+    margin: 0;
+    color: #526275;
+    line-height: 1.55;
+}
+
+@keyframes alumniHighlight {
+    0%, 20% {
+        opacity: 0.72;
+        transform: translateX(0);
+    }
+    80%, 100% {
+        opacity: 1;
+        transform: translateX(4px);
+    }
+}
+
+.reference-event {
+    display: flex;
+    gap: 14px;
+}
+
+.reference-event + .reference-event {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+.reference-event > .glyphicon {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--college-blue);
+    line-height: 38px;
+    text-align: center;
+}
+
+.reference-events-marquee {
+    max-height: 330px;
+    overflow: hidden;
+}
+
+.reference-events-marquee .reference-event {
+    animation: collegeUpdateTicker 14s ease-in-out infinite alternate;
+}
+
+.reference-events-marquee:hover .reference-event {
+    animation-play-state: paused;
+}
+
+@keyframes collegeUpdateTicker {
+    0%, 18% {
+        transform: translateY(0);
+    }
+    82%, 100% {
+        transform: translateY(-8px);
+    }
+}
+
+.update-category {
+    display: inline-block;
+    margin-bottom: 5px;
+    color: #d97706;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.leadership-card {
+    min-height: 310px;
+    text-align: center;
+}
+
+.leadership-card .panel-body {
+    padding: 30px;
+}
+
+.leadership-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 16px;
+    border: 5px solid var(--accent-soft);
+    border-radius: 50%;
+    background: var(--college-blue);
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.leadership-card h3 {
+    margin: 8px 0 12px;
+}
+
+.leadership-card p {
+    max-width: 520px;
+    margin: 0 auto;
+    color: #526275;
+    line-height: 1.75;
+}
+
+.local-content-grid > [class*="col-"] {
+    margin-bottom: 24px;
+}
+
+.local-info-card {
+    min-height: 210px;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.local-info-card > .glyphicon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--college-blue);
+    font-size: 24px;
+}
+
+.local-info-card h3 {
+    margin: 0 0 10px;
+}
+
+.local-info-card p {
+    margin: 0;
+    color: #526275;
+    line-height: 1.65;
+}
+
 .btn {
     border-radius: 999px;
     font-weight: 700;
@@ -690,6 +938,60 @@ button {
 
 .login-panel {
     margin-top: 24px;
+}
+
+.portal-login-heading {
+    margin: 8px 0 24px;
+}
+
+.portal-login-heading h1 {
+    margin: 8px 0;
+    color: var(--college-blue);
+}
+
+.portal-login-heading p {
+    color: var(--muted);
+}
+
+.portal-eyebrow {
+    color: #d97706;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.portal-login-grid {
+    align-items: stretch;
+}
+
+.portal-login-grid > [class*="col-"] {
+    display: flex;
+}
+
+.portal-login-grid .login-panel {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+}
+
+.portal-login-grid .login-panel .panel-body {
+    flex: 1;
+}
+
+.portal-admin-body {
+    text-align: center;
+}
+
+.portal-lock-icon {
+    display: block;
+    margin: 22px auto 16px;
+    color: var(--college-blue);
+    font-size: 44px;
+}
+
+.staff-login-panel .panel-heading {
+    background: linear-gradient(135deg, #153f6d 0%, #1e6fa8 100%);
 }
 
 .admission-layout {
@@ -1478,6 +1780,36 @@ button {
     margin: 0 auto;
 }
 
+.admin-login-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.admin-login-brand img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.admin-login-brand strong,
+.admin-login-brand span {
+    display: block;
+}
+
+.admin-login-brand strong {
+    color: var(--college-blue);
+    font-size: 16px;
+}
+
+.admin-login-brand span {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
 .admin-login-card {
     position: relative;
     overflow: hidden;
@@ -1496,6 +1828,18 @@ button {
 .admin-login-head h2 {
     margin: 0;
     font-size: clamp(28px, 3vw, 34px);
+}
+
+.admin-login-head p {
+    margin: 8px 0 0;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.admin-login-back {
+    display: block;
+    margin-top: 14px;
+    color: var(--college-blue);
+    text-align: center;
 }
 
 .admin-login-body {
@@ -1540,6 +1884,207 @@ button {
     border-color: #245ae0;
 }
 
+.staff-portal-page {
+    min-height: 100vh;
+    background: #f3f7fb;
+}
+
+.staff-portal-shell {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.staff-portal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: var(--shadow);
+}
+
+.staff-portal-header img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+}
+
+.staff-portal-header div {
+    flex: 1;
+}
+
+.staff-portal-header strong,
+.staff-portal-header span {
+    display: block;
+}
+
+.staff-portal-header strong {
+    color: var(--college-blue);
+}
+
+.staff-portal-header span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.staff-portal-content {
+    margin-top: 24px;
+}
+
+.staff-portal-content h1 {
+    color: var(--college-blue);
+}
+
+.role-login-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(47, 108, 243, 0.15), transparent 30%),
+        linear-gradient(135deg, #edf4fb 0%, #f8fbff 55%, #e6eff8 100%);
+}
+
+.role-login-shell {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: min(520px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 28px 0;
+}
+
+.role-login-brand {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 18px;
+    color: var(--college-blue);
+    text-decoration: none;
+}
+
+.role-login-brand:hover,
+.role-login-brand:focus {
+    color: var(--college-blue);
+    text-decoration: none;
+}
+
+.role-login-brand img {
+    width: 62px;
+    height: 62px;
+    margin-right: 12px;
+    object-fit: contain;
+}
+
+.role-login-brand span {
+    display: flex;
+    flex-direction: column;
+}
+
+.role-login-brand strong {
+    font-size: 18px;
+}
+
+.role-login-brand small {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.role-login-card {
+    width: 100%;
+    padding: 34px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow: 0 24px 60px rgba(13, 50, 95, 0.16);
+    text-align: left;
+}
+
+.role-login-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    border-radius: 18px;
+    background: var(--accent-soft);
+    color: var(--college-blue);
+    font-size: 26px;
+}
+
+.role-login-card h1 {
+    margin: 0 0 8px;
+    color: var(--college-blue);
+    font-size: 28px;
+    text-align: center;
+}
+
+.role-login-card > p {
+    margin-bottom: 22px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.role-login-card .form-control {
+    height: 48px;
+}
+
+.role-login-card .btn {
+    height: 48px;
+    margin-top: 6px;
+    line-height: 34px;
+}
+
+.role-login-back {
+    display: block;
+    margin-top: 18px;
+    color: var(--college-blue);
+    text-align: center;
+}
+
+.staff-service-card {
+    min-height: 180px;
+    margin-top: 18px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: var(--shadow);
+}
+
+.staff-service-card > .glyphicon {
+    color: var(--college-blue);
+    font-size: 28px;
+}
+
+.published-update {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.published-update:last-child {
+    border-bottom: 0;
+}
+
+.published-update h3 {
+    margin: 4px 0 8px;
+    color: var(--college-blue);
+    font-size: 18px;
+}
+
+.published-update p {
+    margin: 0 0 6px;
+    color: #526275;
+}
+
 /* ========================================== */
 /* RESPONSIVE - USER UI                      */
 /* ========================================== */
@@ -1552,6 +2097,17 @@ button {
     .navbar.navbar-inverse .navbar-collapse {
         margin: 0 -18px;
         padding: 0 18px;
+    }
+
+    .college-header-bar {
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .college-header-meta {
+        flex: 1 1 100%;
+        justify-content: flex-end;
+        margin-right: 0;
     }
 
     .college-banner {
@@ -1609,7 +2165,8 @@ button {
     .navbar.navbar-inverse .navbar-nav {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: center;
+        flex-wrap: wrap;
         float: none;
         width: 100%;
     }
@@ -1693,35 +2250,70 @@ button {
     }
 
     .navbar.navbar-inverse .navbar-toggle {
-        margin-top: 22px;
+        position: absolute;
+        top: 12px;
+        right: 18px;
+        z-index: 1040;
+        margin: 0;
     }
 
     .college-header-bar {
+        align-items: flex-start;
+        flex-direction: column;
         gap: 18px;
         padding: 14px 0 12px;
     }
 
     .college-brand {
-        max-width: calc(100% - 72px);
+        max-width: calc(100% - 58px);
+        padding-right: 8px !important;
     }
+
+    .college-brand strong {
+        font-size: 17px;
+    }
+
+    .college-brand small {
+        margin-top: 5px;
+        font-size: 10px;
+    }
+
+    .college-brand em {
+        display: none;
+    }
+
     /* Contact and NAAC - mobile alignment */
     .college-header-meta {
         width: 100%;
         display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        justify-content: flex-end;
-        gap: 12px;
+        flex-direction: row;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 8px;
+        margin: 0;
     }
  
     .college-header-item {
-        width: 60%;
-        align-self: flex-end;
-        margin-left: auto;
-        margin-right: 0;
-        padding: 8px 12px;
+        flex: 1 1 0;
+        width: auto;
+        align-self: stretch;
+        margin: 0;
+        padding: 8px;
         box-sizing: border-box;
         text-align: left;
+    }
+
+    .college-header-item strong {
+        font-size: 11px;
+    }
+
+    .college-header-item small {
+        font-size: 10px;
+    }
+
+    .college-header-item img {
+        width: 38px !important;
+        height: 38px !important;
     }
 
     .navbar.navbar-inverse .navbar-nav {
@@ -1730,6 +2322,111 @@ button {
 
     .navbar.navbar-inverse .navbar-nav > li > a {
         padding: 12px 0;
+    }
+
+    .navbar.navbar-inverse .navbar-nav > li {
+        width: 100%;
+    }
+
+    .navbar.navbar-inverse .dropdown-menu {
+        position: static;
+        float: none;
+        width: 100%;
+        margin: 0 0 8px;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .reference-news-strip .container-fluid {
+        padding: 0 18px;
+    }
+
+    .college-banner {
+        height: auto;
+        min-height: 220px;
+        margin-bottom: 18px;
+    }
+
+    .college-banner h2 {
+        font-size: 34px;
+    }
+
+    .college-banner p {
+        margin-bottom: 18px;
+        font-size: 15px;
+    }
+
+    .carousel-inner > .item > img {
+        height: 220px;
+    }
+
+    .home-reference-content {
+        margin-top: 0;
+    }
+
+    .reference-event,
+    .alumni-feature {
+        align-items: flex-start;
+    }
+
+    .leadership-card {
+        min-height: auto;
+    }
+
+    .portal-login-grid > [class*="col-"] {
+        display: block;
+    }
+
+    .published-update {
+        flex-direction: column;
+    }
+
+    .published-update .btn {
+        width: 100%;
+    }
+
+    .staff-portal-shell {
+        padding: 12px;
+    }
+
+    .staff-portal-header {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    .staff-portal-header .btn {
+        width: 100%;
+    }
+
+    .role-login-shell {
+        justify-content: flex-start;
+        width: min(100% - 24px, 520px);
+        padding: 18px 0;
+    }
+
+    .role-login-brand img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .role-login-card {
+        padding: 24px 18px;
+        border-radius: 16px;
+    }
+
+    .chatbot-container {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .chatbot-button {
+        width: 52px;
+        height: 52px;
+    }
+
+    .chatbot-button img {
+        width: 44px;
+        height: 44px;
     }
 
     .section .container,
@@ -1758,6 +2455,57 @@ button {
     .cards,
     .filters {
         grid-template-columns: 1fr;
+    }
+
+    .reference-news-link a {
+        max-width: calc(100vw - 78px);
+    }
+
+    .college-brand img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .college-header-item {
+        min-width: 0;
+        gap: 6px;
+    }
+
+    .college-header-item .glyphicon {
+        font-size: 16px;
+    }
+
+    .college-banner .container {
+        padding: 0 16px;
+    }
+
+    .carousel-inner > .item > img {
+        height: 190px;
+    }
+
+    .carousel-control .glyphicon {
+        width: 38px;
+        height: 38px;
+        line-height: 38px;
+        margin-top: -19px;
+    }
+
+    .welcome-box h2 {
+        font-size: 28px;
+    }
+
+    .welcome-box p {
+        font-size: 15px;
+    }
+
+    .footer-content .footer-section {
+        width: 100%;
+        float: none;
+    }
+
+    .footer-bottom p,
+    .footer-bottom p:last-child {
+        line-height: 1.7;
     }
 
     .student-modal-grid {
@@ -1856,5 +2604,10 @@ button {
         float: none;
         width: 33.33333333%;
         flex: 0 0 33.33333333%;
+    }
+
+    .navbar.navbar-inverse .navbar-nav > li > a {
+        padding: 11px 9px;
+        font-size: 12px;
     }
 }

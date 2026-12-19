@@ -376,7 +376,7 @@
                                     <td><input name="student_name" type="text" value="{{ student.student_name }}" required></td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Class NO</th>
+                                    <th scope="row">Class Number</th>
                                     <td><input name="class_no" type="text" value="{{ student.class_no }}" required></td>
                                 </tr>
                                 <tr>
@@ -394,11 +394,11 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Dept ID</th>
+                                    <th scope="row">Department ID</th>
                                     <td><input name="department_id" type="text" value="{{ student.department_id }}" required></td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Dept name</th>
+                                    <th scope="row">Department Name</th>
                                     <td><input type="text" value="{{ student.department_name }}" disabled></td>
                                 </tr>
                                 <tr>

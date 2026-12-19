@@ -31,6 +31,33 @@ function send_chat_reply(string $reply): void
     exit;
 }
 
+function ensure_college_updates_table(): void
+{
+    db()->exec(
+        "CREATE TABLE IF NOT EXISTS college_updates (
+            update_id INT AUTO_INCREMENT PRIMARY KEY,
+            title VARCHAR(180) NOT NULL,
+            category VARCHAR(60) NOT NULL DEFAULT 'News',
+            details TEXT,
+            link_url VARCHAR(255),
+            published_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )"
+    );
+}
+
+function ensure_staff_accounts_table(): void
+{
+    db()->exec(
+        "CREATE TABLE IF NOT EXISTS staff_account (
+            staff_id INT AUTO_INCREMENT PRIMARY KEY,
+            username VARCHAR(100) NOT NULL UNIQUE,
+            password_hash VARCHAR(255) NOT NULL,
+            staff_name VARCHAR(150),
+            is_active TINYINT(1) NOT NULL DEFAULT 1
+        )"
+    );
+}
+
 function brevo_send_student_mail(string $name, string $email, string $studentId, string $password): bool
 {
     if (BREVO_API_KEY === '' || BREVO_SENDER_EMAIL === '') {
@@ -59,7 +86,22 @@ function brevo_send_student_mail(string $name, string $email, string $studentId,
 }
 
 if ($path === '/' && $method === 'GET') {
-    render_template(__DIR__ . '/templates/user/index.php', ['flashes' => app_flash()]);
+    try {
+        ensure_college_updates_table();
+        $collegeUpdates = db()->query(
+            'SELECT update_id, title, category, details, link_url, published_at
+             FROM college_updates
+             ORDER BY published_at DESC, update_id DESC
+             LIMIT 8'
+        )->fetchAll();
+    } catch (Throwable $error) {
+        error_log('College updates error: ' . $error->getMessage());
+        $collegeUpdates = [];
+    }
+    render_template(__DIR__ . '/templates/user/index.php', [
+        'flashes' => app_flash(),
+        'college_updates' => $collegeUpdates,
+    ]);
     exit;
 }
 
@@ -119,7 +161,8 @@ if ($path === '/chat' && $method === 'POST') {
 
 if ($path === '/student-login') {
     if ($method === 'GET') {
-        redirect('/#login');
+        render_template(__DIR__ . '/templates/user/student-login.php', ['flashes' => app_flash()]);
+        exit;
     }
     try {
         $username = trim($_POST['username'] ?? '');
@@ -210,10 +253,60 @@ if ($path === '/admin-login') {
     exit;
 }
 
+if ($path === '/staff-login') {
+    if ($method === 'GET') {
+        if (!empty($_SESSION['staff_logged_in'])) {
+            redirect('/staff');
+        }
+        render_template(__DIR__ . '/templates/user/staff-login.php', ['flashes' => app_flash()]);
+        exit;
+    }
+    if ($method === 'POST') {
+        try {
+            ensure_staff_accounts_table();
+            $username = trim($_POST['staff_username'] ?? '');
+            $password = (string) ($_POST['staff_password'] ?? '');
+            $stmt = db()->prepare(
+                'SELECT staff_name, password_hash FROM staff_account WHERE username = ? AND is_active = 1'
+            );
+            $stmt->execute([$username]);
+            $staff = $stmt->fetch();
+            if ($staff && password_verify($password, $staff['password_hash'])) {
+                $_SESSION['staff_logged_in'] = true;
+                $_SESSION['staff_name'] = $staff['staff_name'] ?: $username;
+                flash('Staff login successful.', 'success');
+                redirect('/staff');
+            }
+            flash('Invalid staff username or password.', 'danger');
+        } catch (Throwable $error) {
+            error_log('Staff login error: ' . $error->getMessage());
+            flash('Staff login could not be completed.', 'danger');
+        }
+    }
+    redirect('/#login');
+}
+
+if ($path === '/staff' && $method === 'GET') {
+    if (empty($_SESSION['staff_logged_in'])) {
+        flash('Please sign in with a staff account.', 'warning');
+        redirect('/#login');
+    }
+    render_template(__DIR__ . '/templates/user/staff.php', [
+        'staff_name' => $_SESSION['staff_name'] ?? 'Staff',
+        'flashes' => app_flash(),
+    ]);
+    exit;
+}
+
+if ($path === '/staff-logout') {
+    unset($_SESSION['staff_logged_in'], $_SESSION['staff_name']);
+    redirect('/#login');
+}
+
 if ($path === '/admin' && $method === 'GET') {
     require_admin();
     $section = $_GET['section'] ?? 'application';
-    if (!in_array($section, ['application', 'student_admission', 'all_student'], true)) {
+    if (!in_array($section, ['application', 'student_admission', 'all_student', 'college_updates'], true)) {
         $section = 'application';
     }
 
@@ -282,6 +375,13 @@ if ($path === '/admin' && $method === 'GET') {
     $studentRecords = $stmt->fetchAll();
     $studentDepartments = $pdo->query('SELECT DISTINCT department_id, department_name FROM student_detail WHERE department_name IS NOT NULL ORDER BY department_name')->fetchAll();
 
+    ensure_college_updates_table();
+    $collegeUpdates = $pdo->query(
+        'SELECT update_id, title, category, details, link_url, published_at
+         FROM college_updates
+         ORDER BY published_at DESC, update_id DESC'
+    )->fetchAll();
+
     render_template(__DIR__ . '/templates/Admin/admin.php', [
         'section' => $section,
         'total_applicant' => $totalApplicant,
@@ -300,6 +400,7 @@ if ($path === '/admin' && $method === 'GET') {
         'selected_student_department' => $studentDepartment,
         'selected_student_status' => $studentStatus,
         'selected_student_joined_date' => $studentJoinedDate,
+        'college_updates' => $collegeUpdates,
         'flashes' => app_flash(),
     ]);
     exit;
@@ -492,6 +593,67 @@ if (preg_match('#^/admin/students/([^/]+)/discontinue$#', $path, $matches) && $m
         flash('Could not discontinue the student.', 'danger');
     }
     redirect('/admin?section=all_student');
+}
+
+if ($path === '/admin/college-updates' && $method === 'POST') {
+    require_admin();
+    try {
+        ensure_college_updates_table();
+        $title = trim($_POST['title'] ?? '');
+        $category = trim($_POST['category'] ?? 'News');
+        $details = trim($_POST['details'] ?? '');
+        $linkUrl = trim($_POST['link_url'] ?? '');
+        if ($title === '') {
+            throw new RuntimeException('Update title is required');
+        }
+        $stmt = db()->prepare(
+            'INSERT INTO college_updates (title, category, details, link_url, published_at)
+             VALUES (?, ?, ?, ?, NOW())'
+        );
+        $stmt->execute([$title, $category, $details, $linkUrl]);
+        flash('College update published successfully.', 'success');
+    } catch (Throwable $error) {
+        error_log('College update publish error: ' . $error->getMessage());
+        flash('Could not publish the college update.', 'danger');
+    }
+    redirect('/admin?section=college_updates');
+}
+
+if (preg_match('#^/admin/college-updates/(\\d+)/delete$#', $path, $matches) && $method === 'POST') {
+    require_admin();
+    try {
+        ensure_college_updates_table();
+        $stmt = db()->prepare('DELETE FROM college_updates WHERE update_id = ?');
+        $stmt->execute([(int) $matches[1]]);
+        flash('College update removed.', 'success');
+    } catch (Throwable $error) {
+        error_log('College update delete error: ' . $error->getMessage());
+        flash('Could not remove the college update.', 'danger');
+    }
+    redirect('/admin?section=college_updates');
+}
+
+if ($path === '/admin/staff-account' && $method === 'POST') {
+    require_admin();
+    try {
+        ensure_staff_accounts_table();
+        $username = trim($_POST['staff_username'] ?? '');
+        $password = (string) ($_POST['staff_password'] ?? '');
+        $staffName = trim($_POST['staff_name'] ?? '');
+        if ($username === '' || $password === '') {
+            throw new RuntimeException('Staff username and password are required');
+        }
+        $stmt = db()->prepare(
+            'INSERT INTO staff_account (username, password_hash, staff_name, is_active)
+             VALUES (?, ?, ?, 1)'
+        );
+        $stmt->execute([$username, password_hash($password, PASSWORD_DEFAULT), $staffName]);
+        flash('Staff account created successfully.', 'success');
+    } catch (Throwable $error) {
+        error_log('Staff account creation error: ' . $error->getMessage());
+        flash('Could not create the staff account.', 'danger');
+    }
+    redirect('/admin?section=college_updates');
 }
 
 if ($path === '/admin_logout') {
