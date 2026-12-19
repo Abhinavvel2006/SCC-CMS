@@ -109,3 +109,4 @@ config.local.php
 # Runtime files
 /storage/logs/
 *.log
+!.env.example

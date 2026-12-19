@@ -26,6 +26,7 @@
             {% endfor %}
             {% endif %}
             <form method="POST" action="{{ url_for('staff_login_page') }}">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
                 <div class="form-group">
                     <label for="staff-username">Staff Username</label>
                     <input id="staff-username" type="text" name="staff_username" class="form-control"

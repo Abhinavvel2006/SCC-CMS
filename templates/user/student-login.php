@@ -26,6 +26,7 @@
             {% endfor %}
             {% endif %}
             <form method="POST" action="{{ url_for('student_login_page') }}">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
                 <div class="form-group">
                     <label for="student-username">Student ID</label>
                     <input id="student-username" type="text" name="username" class="form-control"
@@ -34,7 +35,7 @@
                 <div class="form-group">
                     <label for="student-password">Password</label>
                     <input id="student-password" type="password" name="password" class="form-control"
-                        placeholder="Date of birth (YYYY-MM-DD)" autocomplete="current-password" required>
+                        placeholder="Enter your password" autocomplete="current-password" required>
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">Sign in to Student Portal</button>
             </form>

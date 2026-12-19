@@ -10,16 +10,6 @@
 </head>
 <body>
 
-    {% if flashes %}
-        {% for flash in flashes %}
-            <script>
-                window.addEventListener("load", function () {
-                    alert("{{ flash.message }}");
-                });
-            </script>
-        {% endfor %}
-    {% endif %}
-
     <section id="admin-login">
         <main class="login-main">
             <div class="admin-login-shell">
@@ -36,7 +26,13 @@
                         <p>Sign in to manage admissions and student records.</p>
                     </div>
                     <div class="admin-login-body">
+                        {% if flashes %}
+                        {% for flash in flashes %}
+                        <div class="alert alert-{{ flash.category }}" role="status">{{ flash.message }}</div>
+                        {% endfor %}
+                        {% endif %}
                         <form id="admin-login-form" class="admin-login-form" method="POST" action="{{ url_for('admin_login_page') }}">
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
                             <div>
                                 <label for="admin-username">
                                     Administrator Username

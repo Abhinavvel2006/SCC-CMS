@@ -15,7 +15,10 @@
                 <strong>Scott Christian College</strong>
                 <span>Staff Portal</span>
             </div>
-            <a class="btn btn-default" href="{{ url_for('staff_logout') }}">Logout</a>
+            <form method="POST" action="{{ url_for('staff_logout') }}">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+                <button class="btn btn-default" type="submit">Logout</button>
+            </form>
         </header>
         <section class="staff-portal-content">
             <h1>Welcome, {{ staff_name }}</h1>

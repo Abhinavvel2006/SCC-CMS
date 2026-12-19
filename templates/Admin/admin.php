@@ -44,7 +44,7 @@
     </style>
 </head>
 
-<body>
+<body data-app-base="{{ app_base }}">
     <div class="layout">
         <nav class="navbar navbar-default mobile-navbar">
             <div class="container-fluid">
@@ -90,7 +90,10 @@
                                 <i class="fa-solid fa-bullhorn"></i> College Updates</a>
                         </div>
                         <div class="nav-secondary">
-                            <a href="#" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                            <form method="POST" action="{{ url_for('admin_logout') }}" class="logout-form">
+                                <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+                                <button type="submit" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -145,41 +148,53 @@
                         College Updates
                     </a>
                     <div class="nav-secondary">
-                        <a href="{{ url_for('admin_logout') }}" class="logout-link"><i
-                                class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                        <form method="POST" action="{{ url_for('admin_logout') }}" class="logout-form">
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+                            <button type="submit" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                        </form>
                     </div>
             </nav>
 
             <div class="sidebar-footer">
-                <div>&copy; 2025 Scott Christian College</div>
+                <div>&copy; {{ current_year }} Scott Christian College</div>
                 <div>All rights reserved</div>
             </div>
         </aside>
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-        {% for category, message in messages %}
-            <script>
-                window.addEventListener("load", function () {
-                    alert("{{ message }}");
-                });
-            </script>
-        {% endfor %}
-    {% endif %}
-{% endwith %}
+        {% if flashes %}
+        <div class="container-fluid flash-messages" role="status">
+            {% for flash in flashes %}
+            <div class="alert alert-{{ flash.category }}">
+                {{ flash.message }}
+                {% if flash.setup_link %}
+                <div class="setup-link-result">
+                    <a href="{{ flash.setup_link }}" target="_blank" rel="noopener">Open one-time student setup page</a>
+                    <code>{{ flash.setup_link }}</code>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
         <section id="application" class="content-section {% if section == 'application' %}active-section{% endif %}">
             <main class="main">
                 <div class="page-shell">
                     <div class="top-strip">
                         <div class="title-block">
-                            <h2>Admission Applications</h2>
-                            <p>Review and manage student admission applications</p>
+                            <h2>Local Test Applications</h2>
+                            <p>Review local development submissions. These are not official college applications.</p>
                         </div>
                         <div class="admin-chip">
                             <i class="fa-solid fa-circle-user"></i>
                             <span>Admin</span>
                         </div>
                     </div>
+
+                    {% if app_env == 'production' %}
+                    <div class="alert alert-info">Local test applications are disabled in production. <a href="{{ url_for('college_info_page', page='admissions') }}">Read the local admissions overview</a>.</div>
+                    {% else %}
+                    <div class="alert alert-warning">This dashboard contains local test submissions only. They are not official college applications. <a href="{{ url_for('college_info_page', page='admissions') }}">Read the local admissions overview</a>.</div>
+                    {% endif %}
 
                     <section class="cards">
                         <article class="stat-card primary">
@@ -205,7 +220,7 @@
                             <div class="stat-content">
                                 <h3>Accepted</h3>
                                 <strong>{{ total_accepted }}</strong>
-                                <span>This academic year</span>
+                                <span>All time</span>
                             </div>
                         </article>
 
@@ -214,7 +229,7 @@
                             <div class="stat-content">
                                 <h3>Rejected</h3>
                                 <strong>{{ total_rejected }}</strong>
-                                <span>This academic year</span>
+                                <span>All time</span>
                             </div>
                         </article>
                     </section>
@@ -295,17 +310,23 @@
                                         <td>{{ application.status }}</td>
                                         <td class="action-buttons">
                                             <div class="action-stack">
-                                                {% if application.status == 'PENDING' %}
+                                                {% if app_env != 'production' and application.status == 'PENDING' %}
                                                 <form method="POST"
                                                     action="{{ url_for('admin_accept_application_page', application_id=application.application_id) }}">
+                                                    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
                                                     <button type="submit" class="btn btn-success btn-sm">Accept</button>
                                                 </form>
                                                 <form method="POST"
                                                     action="{{ url_for('admin_reject_application_page', application_id=application.application_id) }}">
+                                                    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
                                                     <button type="submit" class="btn btn-danger btn-sm">Reject</button>
                                                 </form>
                                                 {% else %}
+                                                {% if application.status == 'PENDING' %}
+                                                <span class="text-muted">Local workflow disabled</span>
+                                                {% else %}
                                                 <span class="text-muted">Decision finalized</span>
+                                                {% endif %}
                                                 {% endif %}
                                             </div>
                                         </td>
@@ -325,8 +346,8 @@
                 <div class="page-shell">
                     <div class="top-strip">
                         <div class="title-block">
-                            <h2>Student Admission</h2>
-                            <p>Register new students and capture their enrollment details from one place.</p>
+                            <h2>Local Admission Test Form</h2>
+                            <p>Save a synthetic development submission for the local workflow.</p>
                         </div>
                         <div class="admin-chip">
                             <i class="fa-solid fa-user-plus"></i>
@@ -334,6 +355,8 @@
                         </div>
                     </div>
 
+                    {% if app_env != 'production' %}
+                    <div class="alert alert-warning">Local test workflow only. This does not create an official college application. <a href="{{ url_for('college_info_page', page='admissions') }}">Read the local admissions overview</a>.</div>
                     <div class="admission-form-shell">
                         <article class="admission-form-card">
                             <div class="admission-form-head">
@@ -341,11 +364,12 @@
                             </div>
                             <div class="admission-form-body">
                                 <form method="post" action="{{ url_for('admin_student_admission_page') }}">
+                                    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
                                     <div class="admission-form-grid">
                                         <div class="field">
                                             <label for="student-name">Student Name</label>
                                             <input id="student-name" name="student_name" class="form-control"
-                                                type="text" placeholder="Enter student name" required>
+                                                type="text" minlength="2" maxlength="100" placeholder="Enter student name" required>
                                         </div>
                                         <div class="field">
                                             <label for="student-dob">Date of Birth</label>
@@ -355,10 +379,11 @@
                                         <div class="field">
                                             <label for="student-gender">Gender</label>
                                             <select id="student-gender" name="gender" class="form-control" required>
-                                                <option>Select gender</option>
-                                                <option>Male</option>
-                                                <option>Female</option>
-                                                <option>Other</option>
+                                                <option value="">Select gender</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                                <option value="Other">Other</option>
+                                                <option value="Prefer not to say">Prefer not to say</option>
                                             </select>
                                         </div>
                                         <div class="field">
@@ -366,44 +391,25 @@
                                             <select id="student-department" name="department_id" class="form-control"
                                                 required>
                                                 <option value="">Select department</option>
-                                                <option value="1">BCA</option>
-                                                <option value="2">BSc Computer Science</option>
-                                                <option value="3">B.Com</option>
-                                                <option value="4">BSc Physics</option>
-                                                <option value="5">BSc Chemistry</option>
-                                                <option value="6">BSc Mathematics</option>
-                                                <option value="7">BBA</option>
-                                                <option value="8">BSc Botany</option>
-                                                <option value="9">BA Tamil</option>
-                                                <option value="10">BA English</option>
-                                                <option value="11">BA History</option>
-                                                <option value="12">MSc Computer Science</option>
-                                                <option value="13">MCA </option>
-                                                <option value="14">MBA </option>
-                                                <option value="15">MSc Commerce</option>
-                                                <option value="16">MSc Physics</option>
-                                                <option value="17">MSc Chemistry</option>
-                                                <option value="18">MSc Mathematics</option>
-                                                <option value="19">MSc Botany</option>
-                                                <option value="20">MA Tamil</option>
-                                                <option value="21">MA English</option>
-                                                <option value="22">MA History</option>
+                                                {% for department in departments %}
+                                                <option value="{{ department.department_id }}">{{ department.department_name }}</option>
+                                                {% endfor %}
                                             </select>
                                         </div>
                                         <div class="field">
                                             <label for="student-email">Email</label>
                                             <input id="student-email" name="email" class="form-control" type="email"
-                                                placeholder="Enter email address" required>
+                                                maxlength="100" placeholder="Enter email address" required>
                                         </div>
                                         <div class="field">
                                             <label for="student-phone">Phone Number</label>
                                             <input id="student-phone" name="phone" class="form-control" type="tel"
-                                                placeholder="Enter phone number" required>
+                                                maxlength="20" placeholder="Enter phone number" required>
                                         </div>
                                         <div class="field full-width">
                                             <label for="student-address">Address</label>
                                             <textarea id="student-address" name="address" class="form-control"
-                                                placeholder="Enter address" required></textarea>
+                                                maxlength="1000" placeholder="Enter address" required></textarea>
                                         </div>
                                     </div>
                                     <div class="admission-form-actions">
@@ -413,6 +419,9 @@
                             </div>
                         </article>
                     </div>
+                    {% else %}
+                    <div class="alert alert-info">The local test admissions workflow is disabled in production. <a href="{{ url_for('college_info_page', page='admissions') }}">Read the local admissions overview</a>.</div>
+                    {% endif %}
                 </div>
             </main>
         </section>
@@ -422,7 +431,7 @@
                     <div class="top-strip">
                         <div class="title-block">
                             <h2>Registered Students</h2>
-                            <p>Student records will appear here after you connect this section to the database.</p>
+                            <p>Search and review student records in the configured local database.</p>
                         </div>
                         <div class="admin-chip">
                             <i class="fa-solid fa-address-card"></i>
@@ -526,6 +535,10 @@
                                                     href="{{ url_for('admin_student_edit_page', student_id=student.student_id) }}">
                                                     Edit
                                                 </a>
+                                                <form method="POST" action="{{ url_for('admin_student_setup_link_page', student_id=student.student_id) }}">
+                                                    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+                                                    <button type="submit" class="btn btn-default btn-sm">Create setup link</button>
+                                                </form>
                                                 </div>
                                                 {% else %}
                                                 <span class="text-muted">No actions available</span>
@@ -591,7 +604,8 @@
                     <section class="panel update-publisher">
                         <div class="panel-head">Publish a new update</div>
                         <div class="panel-body">
-                            <form method="POST" action="/admin/college-updates" class="admission-form-grid">
+                            <form method="POST" action="{{ url_for('college_update_create') }}" class="admission-form-grid">
+                                <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
                                 <div class="field">
                                     <label>Update Type</label>
                                     <select name="category" class="form-control">
@@ -624,7 +638,8 @@
                     <section class="panel">
                         <div class="panel-head">Create Staff Login</div>
                         <div class="panel-body">
-                            <form method="POST" action="/admin/staff-account" class="admission-form-grid">
+                            <form method="POST" action="{{ url_for('staff_account_create') }}" class="admission-form-grid">
+                                <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
                                 <div class="field">
                                     <label>Staff Name</label>
                                     <input type="text" name="staff_name" class="form-control" placeholder="Staff member name">
@@ -635,7 +650,7 @@
                                 </div>
                                 <div class="field full-width">
                                     <label>Password</label>
-                                    <input type="password" name="staff_password" class="form-control" placeholder="Create password" required>
+                                    <input type="password" name="staff_password" class="form-control" placeholder="At least 12 characters" minlength="12" required>
                                 </div>
                                 <div class="field full-width">
                                     <button type="submit" class="btn btn-primary">Create Staff Account</button>
@@ -656,7 +671,8 @@
                                     <a href="{{ update.link_url }}" target="_blank" rel="noopener">{{ update.link_url }}</a>
                                     {% endif %}
                                 </div>
-                                <form method="POST" action="/admin/college-updates/{{ update.update_id }}/delete">
+                                <form method="POST" action="{{ url_for('admin_college_update_delete_page', update_id=update.update_id) }}">
+                                    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
                                     <button type="submit" class="btn btn-danger">Delete</button>
                                 </form>
                             </article>
@@ -669,7 +685,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/Script.js') }}"></script>
 </body>
 
 </html>

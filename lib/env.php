@@ -3,7 +3,7 @@
 function loadEnv(string $path): void
 {
     if (!file_exists($path)) {
-        throw new RuntimeException('.env file not found');
+        return;
     }
 
     $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
@@ -26,7 +26,7 @@ function loadEnv(string $path): void
 
         $value = trim($value, "\"'");
 
-        if ($name !== '') {
+        if ($name !== '' && getenv($name) === false) {
             $_ENV[$name] = $value;
             putenv("$name=$value");
         }

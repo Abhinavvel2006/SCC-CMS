@@ -5,18 +5,18 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Enrollment System</title>
+    <title>Scott Christian College (Autonomous)</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap-3.3.7-dist/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 
 </head>
 
-<body>
+<body class="college-public-site" data-app-base="{{ app_base }}">
     <div class="reference-news-strip">
         <div class="container-fluid">
             <div class="reference-news-label">News:</div>
             <div class="reference-news-link">
-                <a href="#admissions" onclick="showSection('admissions')">Admissions Open for 2026-2027 - Apply Today</a>
+                <a href="{{ url_for('college_info_page', page='admissions') }}">Admissions overview and local test form</a>
             </div>
         </div>
     </div>
@@ -31,11 +31,11 @@
                 </button>
 
                 <div class="college-header-bar">
-                    <a class="navbar-brand college-brand" href="#" onclick="showSection('home'); return false;">
+                    <a class="navbar-brand college-brand" href="{{ url_for('home_section', section='home') }}" onclick="showSection('home'); return false;">
                         <img src="{{ url_for('static', filename='images/logo.png') }}" alt="College Logo">
                         <span>
                             <strong>Scott Christian College</strong>
-                            <small>Student Enrollment System</small>
+                            <small>Autonomous Arts and Science College</small>
                             <em>Affiliated to Manonmaniam Sundaranar University, Tirunelveli</em>
                         </span>
                     </a>
@@ -45,7 +45,7 @@
                             <span class="glyphicon glyphicon-earphone"></span>
                             <div>
                                 <strong>Contact</strong>
-                                <small>+91 9586157231</small>
+                            <small>04652-235240</small>
                             </div>
                         </div>
                         <div class="college-header-item">
@@ -61,43 +61,47 @@
 
             <div class="collapse navbar-collapse" id="mainNavbar">
                 <ul class="nav navbar-nav navbar-right">
-                    <li><a href="#home" onclick="showSection('home')"><span class="glyphicon glyphicon-home"></span>
+                    <li><a href="{{ url_for('home_section', section='home') }}" onclick="showSection('home'); return false;"><span class="glyphicon glyphicon-home"></span>
                             Home</a></li>
-                    <li><a href="#about" onclick="showSection('about')">About Us</a></li>
-                    <li><a href="#leadership" onclick="showSection('leadership')">Leadership</a></li>
+                    <li><a href="{{ url_for('home_section', section='about') }}" onclick="showSection('about'); return false;">About Us</a></li>
                     <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Administration <span class="caret"></span></a>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true">Administration <span class="caret"></span></a>
                         <ul class="dropdown-menu">
-                            <li><a href="#administration" onclick="showSection('administration')">Governing Body</a></li>
-                            <li><a href="#administration" onclick="showSection('administration')">Academic Council</a></li>
-                            <li><a href="#administration" onclick="showSection('administration')">Board of Studies</a></li>
-                            <li><a href="#administration" onclick="showSection('administration')">Finance Committee</a></li>
-                            <li><a href="#administration" onclick="showSection('administration')">Committees</a></li>
-                            <li><a href="#administration" onclick="showSection('administration')">Bursar's Desk</a></li>
+                            <li><a href="{{ url_for('leadership_page', desk='principal') }}">Principal’s Desk</a></li>
+                            <li><a href="{{ url_for('leadership_page', desk='chairman') }}">Chairman’s Desk</a></li>
+                            <li><a href="{{ url_for('administration_page', section='governing-body') }}">Governing Body</a></li>
+                            <li><a href="{{ url_for('administration_page', section='academic-council') }}">Academic Council</a></li>
+                            <li><a href="{{ url_for('administration_page', section='board-of-studies') }}">Board of Studies</a></li>
+                            <li><a href="{{ url_for('administration_page', section='finance-committee') }}">Finance Committee</a></li>
+                            <li><a href="{{ url_for('administration_page', section='committees') }}">Committees</a></li>
+                            <li><a href="{{ url_for('administration_page', section='bursar-desk') }}">Bursar’s Desk</a></li>
+                            <li><a href="{{ url_for('college_info_page', page='about') }}">College profile</a></li>
                         </ul>
                     </li>
                     <li class="dropdown">
                         <a href="#" class="dropdown-toggle" data-toggle="dropdown">Academics <span class="caret"></span></a>
                         <ul class="dropdown-menu">
-                            <li><a href="#programs" onclick="showSection('programs')">Programmes</a></li>
-                            <li><a href="#programs" onclick="showSection('programs')">Departments</a></li>
-                            <li><a href="#research" onclick="showSection('research')">Research</a></li>
-                            <li><a href="#calendar" onclick="showSection('calendar')">Academic Calendar</a></li>
+                            <li><a href="{{ url_for('college_info_page', page='programmes') }}">Programmes offered</a></li>
+                            <li><a href="{{ url_for('college_info_page', page='departments') }}">Departments</a></li>
+                            <li><a href="{{ url_for('college_info_page', page='research') }}">Research</a></li>
+                            <li><a href="{{ url_for('college_info_page', page='academic-calendar') }}">Academic Calendar</a></li>
                         </ul>
                     </li>
-                    <li><a href="#admissions" onclick="showSection('admissions')">Admissions</a></li>
+                    <li><a href="{{ url_for('home_section', section='admissions') }}" onclick="showSection('admissions'); return false;">Admissions</a></li>
+                    <li><a href="{{ url_for('college_info_page', page='campus-life') }}">Campus Life</a></li>
+                    <li><a href="{{ url_for('college_info_page', page='student-corner') }}">Student Corner</a></li>
+                    <li><a href="{{ url_for('college_info_page', page='examinations') }}">Examinations</a></li>
+                    <li><a href="{{ url_for('college_info_page', page='iqac') }}">IQAC</a></li>
                     <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Examinations <span class="caret"></span></a>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Portals <span class="caret"></span></a>
                         <ul class="dropdown-menu">
-                            <li><a href="#examinations" onclick="showSection('examinations')">Results</a></li>
-                            <li><a href="#examinations" onclick="showSection('examinations')">Hall Tickets & Notices</a></li>
-                            <li><a href="#examinations" onclick="showSection('examinations')">Old Question Papers</a></li>
-                            <li><a href="#examinations" onclick="showSection('examinations')">Examination Statutes</a></li>
+                            <li><a href="{{ url_for('student_login_page') }}">Student Login</a></li>
+                            <li><a href="{{ url_for('staff_login_page') }}">Staff Login</a></li>
+                            <li><a href="{{ url_for('admin_login_page') }}">Administration Login</a></li>
+                            <li><a href="{{ url_for('college_info_page', page='alumni') }}">Alumni</a></li>
                         </ul>
                     </li>
-                    <li><a href="/student-login">Student Login</a></li>
-                    <li><a href="/staff-login">Staff Login</a></li>
-                    <li><a href="#contact" onclick="showSection('contact')">Contact Us</a></li>
+                    <li><a href="{{ url_for('home_section', section='contact') }}" onclick="showSection('contact'); return false;">Contact Us</a></li>
                 </ul>
             </div>
         </div>
@@ -106,9 +110,10 @@
     <!--    banner-->
     <div class="college-banner">
         <div class="container text-center">
-            <h2>Shaping Careers <br>Building Futures<br></h2>
-            <p>Admissions Open for 2026-2027 - Apply Today</p>
-            <button class="btn btn-primary" onclick="showSection('admissions')">Apply Now</button>
+            <span class="college-hero-eyebrow">Established 1893 · Nagercoil</span>
+            <h1>Scott Christian College <br> (Autonomous)</h1>
+            <p>Affiliated to Manonmaniam Sundaranar University, Tirunelveli</p>
+            <a class="btn btn-primary btn-lg" href="{{ url_for('college_info_page', page='admissions') }}">Admissions information</a>
         </div>
     </div>
 
@@ -123,7 +128,7 @@
             <div class="chatbot-header">
                 <div class="chatbot-title">
                     <img src="{{ url_for('static', filename='images/robot.jpg') }}" alt="Robot">
-                    <span>Enrollment Assistant</span>
+                            <span>College Information</span>
                 </div>
                 <button class="chatbot-close" id="chatbotClose">
                     &times;
@@ -160,6 +165,14 @@
             </div>
         </div>
     </div>
+
+    {% if flashes %}
+    <div class="container flash-messages" role="status">
+        {% for flash in flashes %}
+        <div class="alert alert-{{ flash.category }}">{{ flash.message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
 
     <!--    main-->
     <div class="main-content">
@@ -216,9 +229,9 @@
                     <div class="col-md-8">
                         <div class="jumbotron welcome-box">
                             <h2>Welcome to Scott Christian College</h2>
-                            <p>Empowering the next generation of leaders, engineers, and innovators through world-class
-                                education and research opportunities.</p>
-                            <p><button class="btn btn-primary btn-lg" onclick="showSection('about')">Learn More</button>
+                            <p>Scott Christian College combines its long educational history with a mission centred on
+                                learning, student development, and service.</p>
+                            <p><button class="btn btn-primary btn-lg" onclick="showSection('about')">About the College</button>
                             </p>
                         </div>
                     </div>
@@ -230,9 +243,8 @@
                             </div>
                             <div class="panel-body">
                                 <p><strong>Established:</strong> 1893</p>
-                                <p><strong>Students:</strong> 4,500+</p>
-                                <p><strong>Faculty:</strong> 220+</p>
-                                <p><strong>Campus:</strong> 43 Acres</p>
+                                <p><strong>Affiliated to:</strong> Manonmaniam Sundaranar University</p>
+                                <p><strong>NAAC:</strong> A+ · CGPA 3.26</p>
                                 <button class="btn btn-primary btn-block"
                                     onclick="showSection('admissions')">Admissions</button>
                             </div>
@@ -243,29 +255,10 @@
                 <div class="row home-reference-content">
                     <div class="col-md-4">
                         <div class="panel panel-default reference-alumni">
-                            <div class="panel-heading"><strong>Notable Alumni</strong></div>
+                            <div class="panel-heading"><strong>Alumni</strong></div>
                             <div class="panel-body">
-                                <article class="alumni-feature">
-                                    <div class="alumni-avatar">ER</div>
-                                    <div>
-                                        <h4>Sri. E. Jacob R. Daniel</h4>
-                                        <p>Retired Judge and distinguished Scott Christian College alumnus.</p>
-                                    </div>
-                                </article>
-                                <article class="alumni-feature">
-                                    <div class="alumni-avatar">BJ</div>
-                                    <div>
-                                        <h4>Dr. B. Ajayan Vinu</h4>
-                                        <p>Professor, University of Newcastle, Australia.</p>
-                                    </div>
-                                </article>
-                                <article class="alumni-feature">
-                                    <div class="alumni-avatar">RR</div>
-                                    <div>
-                                        <h4>Sri. Ranjan Roy Daniel</h4>
-                                        <p>Indian physicist and former Director, Tata Institute of Fundamental Research.</p>
-                                    </div>
-                                </article>
+                                <p>View the local alumni section. Reports and profiles have not been imported.</p>
+                                <a class="btn btn-default" href="{{ url_for('college_info_page', page='alumni') }}">Explore alumni</a>
                             </div>
                         </div>
                     </div>
@@ -292,18 +285,9 @@
                                     <div class="reference-event">
                                         <span class="glyphicon glyphicon-calendar"></span>
                                         <div>
-                                            <small class="update-category">Admissions</small>
-                                            <h4>Admissions 2026-2027</h4>
-                                            <p>Applications are open for undergraduate and postgraduate programmes.</p>
-                                            <a href="#admissions" onclick="showSection('admissions')">View admission details</a>
-                                        </div>
-                                    </div>
-                                    <div class="reference-event">
-                                        <span class="glyphicon glyphicon-book"></span>
-                                        <div>
-                                            <small class="update-category">Event</small>
-                                            <h4>Academic Seminar</h4>
-                                            <p>Academic seminars and student-focused programmes are conducted throughout the year.</p>
+                                            <small class="update-category">Local updates</small>
+                                            <h4>No notices published</h4>
+                                            <p>College announcements will appear here after they are added in the local admin area.</p>
                                         </div>
                                     </div>
                                     {% endif %}
@@ -318,22 +302,20 @@
         <section id="about" class="section">
             <div class="container">
                 <div class="page-header">
-                    <h1>About Institution</h1>
+                    <h1>About Scott Christian College</h1>
                 </div>
 
                 <div class="panel panel-primary">
                     <div class="panel-body">
-                        <p>Founded in 1893, Scott Christian College has a rich tradition of academic excellence,
-                            holistic student development, and cutting-edge technological research.</p>
+                        <p>Scott Christian College traces its history to 1893 and serves students in Nagercoil through
+                            autonomous arts and science programmes.</p>
                         <hr>
                         <h3>Vision</h3>
-                        <p>Its mission focuses on imparting innovative knowledge, holistic development through dynamic
-                            curricula, outcome-based education, skill enhancement, and shaping morally upright, socially
-                            responsible individuals.</p>
+                        <p>Social upliftment and life transformation through education.</p>
 
                         <h3>Mission</h3>
-                        <p>To provide industry-relevant education, foster innovation and research, and nurture socially
-                            responsible graduates equipped to solve real-world challenges.</p>
+                        <p>The college’s mission emphasizes innovative teaching, outcome-based learning, holistic student
+                            development, academic partnerships, vocational skills, and professional ethics.</p>
 
                         <h3>Motto</h3>
                         <blockquote>The Truth Shall Make You Free</blockquote>
@@ -346,12 +328,9 @@
                             <div class="panel-heading"><strong>College Details</strong></div>
                             <ul class="list-group">
                                 <li class="list-group-item"><strong>Established:</strong> 1893</li>
-                                <li class="list-group-item"><strong>Affiliation:</strong> Manonmaniam Sundaranar
-                                    University</li>
-                                <li class="list-group-item"><strong>Accreditation:</strong> NAAC A+ Grade</li>
-                                <li class="list-group-item"><strong>Campus Area:</strong> 43 Acres</li>
-                                <li class="list-group-item"><strong>Total Students:</strong> 4,500+</li>
-                                <li class="list-group-item"><strong>Faculty Members:</strong> 220+</li>
+                                <li class="list-group-item"><strong>Affiliation:</strong> Manonmaniam Sundaranar University, Tirunelveli</li>
+                                <li class="list-group-item"><strong>Accreditation:</strong> NAAC A+ · CGPA 3.26</li>
+                                <li class="list-group-item"><strong>Location:</strong> Nagercoil, Tamil Nadu</li>
                             </ul>
                         </div>
                     </div>
@@ -360,19 +339,17 @@
                         <div class="panel panel-default">
                             <div class="panel-heading"><strong>Campus Facilities</strong></div>
                             <ul class="list-group">
-                                <li class="list-group-item">Central Library</li>
-                                <li class="list-group-item">Computer & Electronics Labs</li>
-                                <li class="list-group-item">Hostel Accommodation</li>
-                                <li class="list-group-item">Sports Complex</li>
-                                <li class="list-group-item">Auditorium and Seminar Halls</li>
-                                <li class="list-group-item">Wi-Fi Enabled Campus</li>
+                                <li class="list-group-item"><a href="{{ url_for('college_info_page', page='campus-life') }}">Campus life and facilities</a></li>
+                                <li class="list-group-item"><a href="{{ url_for('college_info_page', page='departments') }}">Academic departments</a></li>
+                                <li class="list-group-item"><a href="{{ url_for('college_info_page', page='programmes') }}">Programmes offered</a></li>
+                                <li class="list-group-item"><a href="{{ url_for('college_info_page', page='research') }}">Research</a></li>
                             </ul>
                         </div>
                     </div>
                 </div>
 
                 <div class="text-center">
-                    <button class="btn btn-primary program-btn" onclick="showSection('programs')">View Programs</button>
+                    <a class="btn btn-primary program-btn" href="{{ url_for('college_info_page', page='programmes') }}">View programmes</a>
                 </div>
             </div>
         </section>
@@ -390,8 +367,8 @@
                             <div class="panel-body">
                                 <div class="leadership-avatar">SC</div>
                                 <h3>Chairman</h3>
-                                <p>Guiding the institution with a vision rooted in Christian values, academic
-                                    responsibility, social service, and the continuous advancement of higher education.</p>
+                                <p>This local overview does not include the current officeholder message or records.</p>
+                                <a href="{{ url_for('leadership_page', desk='chairman') }}">Chairman’s Desk overview</a>
                             </div>
                         </article>
                     </div>
@@ -401,8 +378,8 @@
                             <div class="panel-body">
                                 <div class="leadership-avatar">SP</div>
                                 <h3>Principal</h3>
-                                <p>Committed to creating an inclusive learning environment, empowering faculty,
-                                    strengthening research, and preparing students for responsible leadership.</p>
+                                <p>This local overview does not include the current officeholder message or records.</p>
+                                <a href="{{ url_for('leadership_page', desk='principal') }}">Principal’s Desk overview</a>
                             </div>
                         </article>
                     </div>
@@ -417,12 +394,12 @@
                     <p class="lead">College governance, committees and institutional administration.</p>
                 </div>
                 <div class="row local-content-grid">
-                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-user"></span><h3>Governing Body</h3><p>Institutional oversight and policy direction.</p></article></div>
-                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-education"></span><h3>Academic Council</h3><p>Academic standards, curricula and programme governance.</p></article></div>
-                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-list-alt"></span><h3>Board of Studies</h3><p>Department-level syllabus and academic planning.</p></article></div>
-                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-piggy-bank"></span><h3>Finance Committee</h3><p>Budget planning, accounts and financial controls.</p></article></div>
-                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-ok-circle"></span><h3>College Committees</h3><p>Grievance, anti-ragging, internal complaints and student support.</p></article></div>
-                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-briefcase"></span><h3>Bursar's Desk</h3><p>Student fee and bursary administration.</p></article></div>
+                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-user"></span><h3>Governing Body</h3><p>Current governance membership is not included in this local overview.</p><a href="{{ url_for('administration_page', section='governing-body') }}">View local overview</a></article></div>
+                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-education"></span><h3>Academic Council</h3><p>Current membership and approved records are not included here.</p><a href="{{ url_for('administration_page', section='academic-council') }}">View local overview</a></article></div>
+                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-list-alt"></span><h3>Board of Studies</h3><p>Current membership and approved records are not included here.</p><a href="{{ url_for('administration_page', section='board-of-studies') }}">View local overview</a></article></div>
+                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-piggy-bank"></span><h3>Finance Committee</h3><p>Current membership and approved records are not included here.</p><a href="{{ url_for('administration_page', section='finance-committee') }}">View local overview</a></article></div>
+                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-ok-circle"></span><h3>College Committees</h3><p>Committee membership and documents are not included in this local overview.</p><a href="{{ url_for('administration_page', section='committees') }}">View local overview</a></article></div>
+                    <div class="col-md-4"><article class="local-info-card"><span class="glyphicon glyphicon-briefcase"></span><h3>Bursar’s Desk</h3><p>Current officeholder information is not included in this local overview.</p><a href="{{ url_for('administration_page', section='bursar-desk') }}">View local overview</a></article></div>
                 </div>
             </div>
         </section>
@@ -435,10 +412,11 @@
                 </div>
                 <div class="row">
                     <div class="col-md-7">
-                        <div class="panel panel-primary"><div class="panel-heading"><strong>Research at Scott</strong></div><div class="panel-body"><p>Explore departmental research, funded projects, postgraduate study and innovation-led learning in a supportive academic environment.</p></div></div>
+                        <div class="panel panel-primary"><div class="panel-heading"><strong>Research at Scott</strong></div><div class="panel-body"><p>Research structure is summarized locally. Project records and current notices are not connected to this app.</p></div></div>
+                        <a class="btn btn-primary" href="{{ url_for('college_info_page', page='research') }}">Read the research overview</a>
                     </div>
                     <div class="col-md-5">
-                        <div class="panel panel-default"><div class="panel-heading"><strong>Research Resources</strong></div><ul class="list-group"><li class="list-group-item">Research laboratories</li><li class="list-group-item">Department projects</li><li class="list-group-item">Institution innovation activities</li><li class="list-group-item">Academic collaborations</li></ul></div>
+                        <div class="panel panel-default"><div class="panel-heading"><strong>Research Resources</strong></div><ul class="list-group"><li class="list-group-item"><a href="{{ url_for('college_info_page', page='research') }}">Research and Development</a></li><li class="list-group-item"><a href="{{ url_for('college_info_page', page='departments') }}">Department pages</a></li></ul></div>
                     </div>
                 </div>
             </div>
@@ -447,53 +425,43 @@
         <section id="calendar" class="section">
             <div class="container">
                 <div class="page-header"><h1>Academic Calendar</h1></div>
-                <div class="panel panel-primary"><div class="panel-heading"><strong>Academic Year 2026-2027</strong></div><div class="panel-body"><p>For semester dates, examination schedules and holidays, refer to notices published by the College Office and the latest update posted on the CMS home page.</p><button class="btn btn-primary" onclick="showSection('home')">View Latest Notices</button></div></div>
+                <div class="panel panel-primary"><div class="panel-heading"><strong>Academic Calendar</strong></div><div class="panel-body"><p>Current semester dates have not been added to this local project.</p><a class="btn btn-primary" href="{{ url_for('college_info_page', page='academic-calendar') }}">Open local calendar page</a></div></div>
             </div>
         </section>
 
         <section id="examinations" class="section">
             <div class="container">
                 <div class="page-header"><h1>Examinations</h1><p class="lead">Results, hall tickets, question papers and examination information.</p></div>
-                <div class="row local-content-grid">
-                    <div class="col-md-6"><article class="local-info-card"><span class="glyphicon glyphicon-check"></span><h3>Semester Results</h3><p>Published results and revaluation notices are available in the CMS news panel.</p></article></div>
-                    <div class="col-md-6"><article class="local-info-card"><span class="glyphicon glyphicon-credit-card"></span><h3>Hall Tickets</h3><p>Hall-ticket announcements are displayed with download information in News and Events.</p></article></div>
-                    <div class="col-md-6"><article class="local-info-card"><span class="glyphicon glyphicon-file"></span><h3>Old Question Papers</h3><p>Contact the department or examination office for programme-specific question papers.</p></article></div>
-                    <div class="col-md-6"><article class="local-info-card"><span class="glyphicon glyphicon-book"></span><h3>Examination Statutes</h3><p>Examination rules and ordinances are maintained by the College Office.</p></article></div>
-                </div>
+                <div class="panel panel-primary"><div class="panel-body"><p>Current results, hall tickets, and examination notices are not connected to this local project.</p><a class="btn btn-primary" href="{{ url_for('college_info_page', page='examinations') }}">Open local examination page</a></div></div>
             </div>
         </section>
 
         <section id="admissions" class="section">
             <div class="container">
                 <div class="page-header">
-                    <h1>Admissions Open for 2026-2027</h1>
+                    <h1>Admissions</h1>
+                    <p class="lead">Review the local admissions overview and programme summaries.</p>
                 </div>
 
                 <div class="alert alert-info">
-                    <strong>Admissions Open!</strong> Applications are now available for undergraduate and postgraduate
-                    programs.
+                    <strong>Admissions overview.</strong> Current criteria, fees, and application dates are not available in this local project.
+                    <a href="{{ url_for('college_info_page', page='admissions') }}">Read the local admissions information</a>.
                 </div>
+                {% if app_env != 'production' %}
+                <div class="alert alert-warning local-test-notice">
+                    <strong>Local test workflow.</strong> Submissions here are saved only to this development database.
+                    They are not official college applications.
+                </div>
+                {% endif %}
 
-                <div class="row contact-grid">
-                    <div class="col-md-6">
-                        <div class="panel panel-primary">
-                            <div class="panel-heading">Application Deadline</div>
-                            <div class="panel-body text-center">
-                                <h3>June 30, 2026</h3>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-6">
-                        <div class="panel panel-success">
-                            <div class="panel-heading">Programs</div>
-                            <div class="panel-body text-center">
-                                <h3>UG & PG</h3>
-                            </div>
-                        </div>
+                {% if app_env == 'production' %}
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <p>The local test application form is disabled in production.</p>
+                        <a class="btn btn-primary" href="{{ url_for('college_info_page', page='admissions') }}">Read admissions overview</a>
                     </div>
                 </div>
-
+                {% else %}
                 <div class="row admission-layout">
                     <div class="col-lg-5 col-md-5">
                         <div class="panel panel-default admission-gallery">
@@ -524,17 +492,18 @@
                     <div class="col-lg-7 col-md-7">
                         <div class="panel panel-primary admission-form-panel">
                             <div class="panel-heading">
-                                <h3 class="panel-title"><strong>Student Enrollment Form</strong></h3>
+                                <h3 class="panel-title"><strong>Local application test form</strong></h3>
                             </div>
 
                             <div class="panel-body">
                                 <form action="{{ url_for('admission') }}" method="POST" class="admission-form">
+                                    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
                                     <div class="row">
                                         <div class="col">
                                             <div class="form-group">
-                                                <label>Student Name</label>
+                                                <label for="applicant-name">Student Name</label>
                                                 <input type="text" name="student_name" class="form-control"
-                                                    placeholder="Enter Student Name" required>
+                                                    id="applicant-name" minlength="2" maxlength="100" placeholder="Enter student name" required>
                                             </div>
                                         </div>
                                     </div>
@@ -542,18 +511,20 @@
                                     <div class="row">
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label>Date of Birth</label>
-                                                <input type="date" name="dob" class="form-control">
+                                                <label for="applicant-dob">Date of Birth</label>
+                                                <input type="date" id="applicant-dob" name="dob" class="form-control" required>
                                             </div>
                                         </div>
 
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label>Gender</label>
-                                                <select name="gender" class="form-control">
-                                                    <option>Male</option>
-                                                    <option>Female</option>
-                                                    <option>Other</option>
+                                                <label for="applicant-gender">Gender</label>
+                                                <select id="applicant-gender" name="gender" class="form-control" required>
+                                                    <option value="">Choose an option</option>
+                                                    <option value="Male">Male</option>
+                                                    <option value="Female">Female</option>
+                                                    <option value="Other">Other</option>
+                                                    <option value="Prefer not to say">Prefer not to say</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -562,46 +533,29 @@
                                     <div class="row">
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label>Department</label>
-                                                <select name="department_id" class="form-control">
-                                                    <option value="1">BCA</option>
-                                                    <option value="2">B.Sc Computer Science</option>
-                                                    <option value="3">B.Com</option>
-                                                    <option value="4">B.Sc Physics</option>
-                                                    <option value="5">B.Sc Chemistry</option>
-                                                    <option value="6">B.Sc Mathematics</option>
-                                                    <option value="7">B.Sc Botany</option>
-                                                    <option value="8">B.A Tamil</option>
-                                                    <option value="9">B.A English</option>
-                                                    <option value="10">B.A History</option>
-                                                    <option value="11">M.Sc Computer Science</option>
-                                                    <option value="12">M.Sc Physics</option>
-                                                    <option value="13">M.Com</option>
-                                                    <option value="14">M.Sc Chemistry</option>
-                                                    <option value="15">M.Sc Mathematics</option>
-                                                    <option value="16">M.Sc Botany</option>
-                                                    <option value="17">M.A Tamil</option>
-                                                    <option value="18">M.A English</option>
-                                                    <option value="19">M.A History</option>
-                                                    <option value="20">MCA</option>
-                                                    <option value="21">MBA</option>
+                                                <label for="applicant-department">Department / programme</label>
+                                                <select id="applicant-department" name="department_id" class="form-control" required>
+                                                    <option value="">Choose a programme</option>
+                                                    {% for department in departments %}
+                                                    <option value="{{ department.department_id }}">{{ department.department_name }}</option>
+                                                    {% endfor %}
                                                 </select>
                                             </div>
                                         </div>
 
                                         <div class="col-sm-6">
                                             <div class="form-group">
-                                                <label>Phone Number</label>
-                                                <input type="text" name="phone" class="form-control"
-                                                    placeholder="Enter phone number">
+                                                <label for="applicant-phone">Phone Number</label>
+                                                <input type="tel" id="applicant-phone" name="phone" class="form-control"
+                                                    maxlength="20" placeholder="Enter phone number" required>
                                             </div>
                                         </div>
                                     </div>
 
                                     <div class="form-group">
-                                        <label>Email</label>
-                                        <input type="email" name="email" class="form-control"
-                                            placeholder="student@example.com">
+                                        <label for="applicant-email">Email</label>
+                                        <input type="email" id="applicant-email" name="email" class="form-control" maxlength="100"
+                                            placeholder="student@example.com" required>
                                     </div>
 
                                     <div class="form-group">
@@ -612,7 +566,7 @@
 
                                     <div class="admission-form-actions">
                                         <button type="submit" class="btn btn-success btn-lg"><span
-                                                class="glyphicon glyphicon-ok"></span> Enroll Student</button>
+                                                class="glyphicon glyphicon-ok"></span> Save test application</button>
                                         <button type="reset" class="btn btn-default btn-lg">Reset</button>
                                     </div>
                                 </form>
@@ -620,122 +574,38 @@
                         </div>
                     </div>
                 </div>
+                {% endif %}
             </div>
         </section>
 
         <section id="programs" class="section">
             <div class="container">
                 <div class="page-header">
-                    <h1>Programmes Offered</h1>
-                    <p class="lead">Undergraduate and postgraduate programmes designed to build strong technical and
-                        professional foundations.</p>
+                    <h1>Programmes and Departments</h1>
+                    <p class="lead">Explore local programme and department summaries. Current eligibility details are not included.</p>
                 </div>
-
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="panel panel-primary">
-                            <div class="panel-heading">
-                                <h3 class="panel-title">Undergraduate Programmes</h3>
-                            </div>
-                            <ul class="list-group">
-                                <li class="list-group-item">BCA - Bachelor of Computer Applications</li>
-                                <li class="list-group-item">B.Sc - Computer Science</li>
-                                <li class="list-group-item">BBA - Bachelor of Business Administration</li>
-                                <li class="list-group-item">B.Com - Bachelor of Commerce</li>
-                                <li class="list-group-item">B.Sc - Physics</li>
-                                <li class="list-group-item">B.Sc - Chemistry</li>
-                                <li class="list-group-item">B.Sc - Mathematics</li>
-                                <li class="list-group-item">B.Sc - Botany</li>
-                                <li class="list-group-item">B.A - Tamil</li>
-                                <li class="list-group-item">B.A - English</li>
-                                <li class="list-group-item">B.A - History</li>
-                            </ul>
-                        </div>
+                <div class="row program-grid">
+                    <div class="col-md-6">
+                        <article class="local-info-card">
+                            <span class="glyphicon glyphicon-education"></span>
+                            <h2>Programmes Offered</h2>
+                            <p>Browse programme areas summarized from the public college directory.</p>
+                            <a class="btn btn-primary" href="{{ url_for('college_info_page', page='programmes') }}">Browse local programmes</a>
+                        </article>
                     </div>
-
-                    <div class="col-md-4">
-                        <div class="panel panel-success">
-                            <div class="panel-heading">
-                                <h3 class="panel-title">Postgraduate Programmes</h3>
-                            </div>
-                            <ul class="list-group">
-                                <li class="list-group-item">M.Sc - Computer Science</li>
-                                <li class="list-group-item">MCA - Master of Computer Applications</li>
-                                <li class="list-group-item">MBA - Master of Business Administration</li>
-                                <li class="list-group-item">M.Com - Master of Commerce</li>
-                                <li class="list-group-item">M.Sc - Physics</li>
-                                <li class="list-group-item">M.Sc - Chemistry</li>
-                                <li class="list-group-item">M.Sc - Mathematics</li>
-                                <li class="list-group-item">M.Sc - Botany</li>
-                                <li class="list-group-item">M.A - Tamil</li>
-                                <li class="list-group-item">M.A - English</li>
-                                <li class="list-group-item">M.A - History</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="panel panel-success">
-                            <div class="panel-heading">
-                                <h3 class="panel-title">Doctoral Programmes (Ph.D.)</h3>
-                            </div>
-                            <ul class="list-group">
-                                <li class="list-group-item">Economics</li>
-                                <li class="list-group-item">Tamil</li>
-                                <li class="list-group-item">English</li>
-                                <li class="list-group-item">Zoology</li>
-                                <li class="list-group-item">Botany</li>
-                                <li class="list-group-item">Chemistry</li>
-                                <li class="list-group-item">History</li>
-                                <li class="list-group-item">Physics</li>
-                                <li class="list-group-item">Mathematics</li>
-                                <li class="list-group-item">Commerce</li>
-                                <li class="list-group-item">Business Administration</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="panel panel-default">
-                    <div class="panel-heading text-center"><strong>Campus Gallery</strong></div>
-                    <div class="panel-body">
-                        <div id="programCarousel" class="carousel slide" data-ride="carousel">
-                            <div class="carousel-inner">
-                                <div class="item active">
-                                    <img src="{{ url_for('static', filename='images/campus-event-5.jpg') }}" alt="Campus activity">
-                                </div>
-                                <div class="item">
-                                    <img src="{{ url_for('static', filename='images/campus-event-6.jpg') }}" alt="Campus programme">
-                                </div>
-                                <div class="item">
-                                    <img src="{{ url_for('static', filename='images/campus-event-7.jpg') }}" alt="College gathering">
-                                </div>
-                                <div class="item">
-                                    <img src="{{ url_for('static', filename='images/campus-event-8.jpg') }}" alt="Campus ceremony">
-                                </div>
-                            </div>
-
-                            <a class="left carousel-control" href="#programCarousel" data-slide="prev">
-                                <span class="glyphicon glyphicon-chevron-left"></span>
-                            </a>
-                            <a class="right carousel-control" href="#programCarousel" data-slide="next">
-                                <span class="glyphicon glyphicon-chevron-right"></span>
-                            </a>
-                        </div>
+                    <div class="col-md-6">
+                        <article class="local-info-card">
+                            <span class="glyphicon glyphicon-book"></span>
+                            <h2>Departments</h2>
+                            <p>Explore the department names listed in the public college directory.</p>
+                            <a class="btn btn-primary" href="{{ url_for('college_info_page', page='departments') }}">Browse departments</a>
+                        </article>
                     </div>
                 </div>
             </div>
         </section>
 
         <section id="login" class="section">
-            {% if flashes %}
-            <div class="container flash-messages">
-                {% for flash in flashes %}
-                <div class="alert alert-{{ flash.category }}">
-                    {{ flash.message }}
-                </div>
-                {% endfor %}
-            </div>
-            {% endif %}
             <div class="container">
                 <div class="portal-login-heading text-center">
                     <span class="portal-eyebrow">Secure College Portal</span>
@@ -749,7 +619,8 @@
                                 <h3 class="panel-title">Student Portal Login</h3>
                             </div>
                             <div class="panel-body">
-                                <form method="POST" action="/student-login">
+                                <form method="POST" action="{{ url_for('student_login_page') }}">
+                                    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
                                     <div class="form-group">
                                         <label>Username</label>
                                         <div class="input-group">
@@ -765,7 +636,7 @@
                                             <span class="input-group-addon"><span
                                                     class="glyphicon glyphicon-lock"></span></span>
                                             <input type="password" class="form-control"
-                                                placeholder="Date of birth (YYYY-MM-DD)" name="password" required>
+                                                placeholder="Enter your password" name="password" autocomplete="current-password" required>
                                         </div>
                                     </div>
                                     <button type="submit" class="btn btn-primary btn-block">Login</button>
@@ -779,7 +650,8 @@
                                 <h3 class="panel-title">Staff Portal Login</h3>
                             </div>
                             <div class="panel-body">
-                                <form method="POST" action="/staff-login">
+                                <form method="POST" action="{{ url_for('staff_login_page') }}">
+                                    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
                                     <div class="form-group">
                                         <label>Staff Username</label>
                                         <div class="input-group">
@@ -822,14 +694,10 @@
                                     Road, Parvathipuram, Nagercoil, Tamil Nadu - 629003</p>
                                 <hr>
                                 <p><span class="glyphicon glyphicon-envelope"></span>
-                                    <strong>Email</strong><br>scc@scottchristiancollege.edu
+                                    <strong>Email</strong><br><a href="mailto:sccprincipal@yahoo.com">sccprincipal@yahoo.com</a>
                                 </p>
                                 <hr>
-                                <p><span class="glyphicon glyphicon-phone"></span> <strong>Phone</strong><br>+91
-                                    9586157231</p>
-                                <hr>
-                                <p><span class="glyphicon glyphicon-time"></span> <strong>Office Hours</strong><br>Mon -
-                                    Sat, 9:00 AM - 5:00 PM</p>
+                                <p><span class="glyphicon glyphicon-phone"></span> <strong>Phone</strong><br><a href="tel:+914652235240">04652-235240</a></p>
                             </div>
                         </div>
                     </div>
@@ -854,7 +722,7 @@
             <!-- Footer Header -->
             <div class="footer-header">
                 <h3>Scott Christian College</h3>
-                <p>Student Enrollment System</p>
+                <p>Autonomous Arts and Science College · Nagercoil</p>
             </div>
 
             <div class="row footer-content">
@@ -862,22 +730,19 @@
                 <div class="col-md-4 col-sm-6 footer-section">
                     <h4>Quick Navigation</h4>
                     <ul>
-                        <li><a href="#about" onclick="showSection('about')">About Us</a></li>
-                        <li><a href="#programs" onclick="showSection('programs')">Our Programs</a></li>
-                        <li><a href="#admissions" onclick="showSection('admissions')">Apply Now</a></li>
-                        <li><a href="#login" onclick="showSection('login')">Student Portal</a></li>
-                        <li><a href="#contact" onclick="showSection('contact')">Contact</a></li>
+                        <li><a href="{{ url_for('home_section', section='about') }}" onclick="showSection('about'); return false;">About Us</a></li>
+                        <li><a href="{{ url_for('college_info_page', page='programmes') }}">Programmes</a></li>
+                        <li><a href="{{ url_for('home_section', section='admissions') }}" onclick="showSection('admissions'); return false;">Admissions</a></li>
+                        <li><a href="{{ url_for('student_login_page') }}">Student Portal</a></li>
+                        <li><a href="{{ url_for('home_section', section='contact') }}" onclick="showSection('contact'); return false;">Contact</a></li>
                     </ul>
                 </div>
 
                 <!-- Contact Information -->
                 <div class="col-md-4 col-sm-6 footer-section">
                     <h4>Contact Information</h4>
-                    <p><span class="glyphicon glyphicon-map-marker"></span> <strong>Address</strong><br>K.P Road,
-                        Parvathipuram, Nagercoil, Tamil Nadu - 629003</p>
-                    <p><span class="glyphicon glyphicon-phone"></span> <strong>Phone</strong><br>+91 9586157231</p>
-                    <p><span class="glyphicon glyphicon-time"></span> <strong>Hours</strong><br>Mon - Sat, 9:00 AM -
-                        5:00 PM</p>
+                    <p><span class="glyphicon glyphicon-map-marker"></span> <strong>Address</strong><br>K.P. Road, Nagercoil, Tamil Nadu - 629003</p>
+                    <p><span class="glyphicon glyphicon-phone"></span> <strong>Phone</strong><br><a href="tel:+914652235240">04652-235240</a></p>
                 </div>
 
                 <!-- Send Message Section -->
@@ -886,21 +751,19 @@
                     <p>Send your queries to our college desk:</p>
                     <p>
                         <span class="glyphicon glyphicon-envelope"></span> <strong>Email</strong><br>
-                        <a href="mailto:sccnagercoil@gmail.com" class="footer-email">sccnagercoil@gmail.com</a>
+                        <a href="mailto:sccprincipal@yahoo.com" class="footer-email">sccprincipal@yahoo.com</a>
                     </p>
-                    <p class="footer-notice">We'll respond to your message within 24 hours.</p>
+                    <p class="footer-notice">Contact the college for current office information.</p>
                 </div>
             </div>
 
             <!-- Footer Bottom -->
             <div class="footer-bottom">
                 <p>
-                    <strong>Scott Christian College</strong> | Established 1893 | Student Enrollment System
+                    <strong>Scott Christian College</strong> | Established 1893
                 </p>
                 <p>
-                    &copy; 2026. All Rights Reserved. Scott Christian College |
-                    <a href="#">Privacy Policy</a> |
-                    <a href="#">Terms & Conditions</a>
+                    &copy; {{ current_year }} Scott Christian College. All rights reserved.
                 </p>
             </div>
         </div>

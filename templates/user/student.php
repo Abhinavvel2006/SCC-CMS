@@ -98,17 +98,29 @@
         margin-top: 8px;
     }
 
-    .navbar-links a {
+    .navbar-links li form {
+        margin: 0;
+    }
+
+    .navbar-links a,
+    .navbar-links .sidepanel-logout {
         display: block;
+        width: 100%;
         padding: 13px 16px;
+        border: 0;
         border-radius: 4px;
+        background: transparent;
         color: #ffffff;
         font-size: 14px;
+        font-family: inherit;
+        text-align: left;
         text-decoration: none;
+        cursor: pointer;
     }
 
     .navbar-links a:hover,
-    .navbar-links a.active {
+    .navbar-links a.active,
+    .navbar-links .sidepanel-logout:hover {
         background: #ffffff;
         color: var(--blue);
     }
@@ -314,8 +326,12 @@
                 <div class="navbar-nav">
                     <ul class="navbar-links">
                         <li><a class="active" href="#profile"><i class="fa-solid fa-user"></i>Profile</a></li>
-                        <li><a href="{{ url_for('student_logout') }}"><i
-                                    class="fa-solid fa-right-from-bracket"></i>Logout</a></li>
+                        <li>
+                            <form method="POST" action="{{ url_for('student_logout') }}">
+                                <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+                                <button class="sidepanel-logout" type="submit"><i class="fa-solid fa-right-from-bracket"></i>Logout</button>
+                            </form>
+                        </li>
                     </ul>
                 </div>
                 <div class="sidepanel-footer">&copy; 2025 Scott Christian College.<br>All rights reserved.</div>

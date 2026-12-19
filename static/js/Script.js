@@ -7,6 +7,11 @@ function hideAllSections() {
     });
 }
 
+function appUrl(path) {
+    const base = (document.body && document.body.dataset.appBase) || "";
+    return base.replace(/\/$/, "") + path;
+}
+
 function showSection(sectionId) {
     hideAllSections();
     const section = document.getElementById(sectionId);
@@ -46,7 +51,8 @@ function goContact() {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-    const initialSection = window.location.hash ? window.location.hash.substring(1) : 'home';
+    const requestedSection = window.location.hash ? window.location.hash.substring(1) : 'home';
+    const initialSection = document.getElementById(requestedSection) ? requestedSection : 'home';
     showSection(initialSection);
 });
 
@@ -86,8 +92,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         clearApplicantFilterButton.addEventListener("click", function () {
 
-            window.location.href =
-                "/admin?section=application";
+            window.location.href = appUrl("/admin?section=application");
 
         });
 
@@ -98,8 +103,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         clearStudentFilterButton.addEventListener("click", function () {
 
-            window.location.href =
-                "/admin?section=all_student";
+            window.location.href = appUrl("/admin?section=all_student");
 
         });
 
@@ -118,6 +122,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const chatbotSend = document.getElementById("chatbotSend");
     const chatbotMessages = document.getElementById("chatbotMessages");
     const chatOptions = document.querySelectorAll(".chat-option");
+
+    if (!chatbotButton || !chatbotWindow || !chatbotClose || !chatbotInput || !chatbotSend || !chatbotMessages) {
+        return;
+    }
 
     chatbotButton.addEventListener("click", function () {
         chatbotWindow.style.display = "flex";
@@ -145,7 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
         addMessage(message, "user");
         chatbotInput.value = "";
 
-        fetch("/chat", {
+        fetch(appUrl("/chat"), {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -157,7 +165,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             .then(response => response.json())
             .then(data => {
-                addMessage(data.reply, "bot");
+                addMessage(typeof data.reply === "string" ? data.reply : "Please try again.", "bot");
             })
             .catch(error => {
                 console.error("Error:", error);

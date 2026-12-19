@@ -355,6 +355,7 @@
                     </div>
                     <div class="profile-table">
                         <form method="post" action="{{ url_for('admin_student_update_page', student_id=student.student_id) }}">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
                         <table>
                             <thead>
                                 <tr>
