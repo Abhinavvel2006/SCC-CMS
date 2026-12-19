@@ -552,6 +552,9 @@ if (preg_match('#^/college/([a-z0-9-]+)$#', $path, $match) && $method === 'GET')
         render_template(__DIR__ . '/templates/user/not-found.php');
         exit;
     }
+    if ($slug === 'about') {
+        redirect(template_route('home_section', ['section' => 'about']));
+    }
 
     $page = $pages[$slug];
     if (!empty($page['action_page'])) {

@@ -12,6 +12,7 @@
 </head>
 
 <body class="college-public-site" data-app-base="{{ app_base }}">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="reference-news-strip">
         <div class="container-fluid">
             <div class="reference-news-label">News:</div>
@@ -20,10 +21,10 @@
             </div>
         </div>
     </div>
-    <nav class="navbar navbar-inverse">
+    <nav class="navbar navbar-inverse" aria-label="Main site navigation">
         <div class="container-fluid">
             <div class="navbar-header">
-                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#mainNavbar">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle site navigation">
                     <span class="sr-only">Toggle navigation</span>
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
@@ -65,7 +66,7 @@
                             Home</a></li>
                     <li><a href="{{ url_for('home_section', section='about') }}" onclick="showSection('about'); return false;">About Us</a></li>
                     <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true">Administration <span class="caret"></span></a>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Administration <span class="caret"></span></a>
                         <ul class="dropdown-menu">
                             <li><a href="{{ url_for('leadership_page', desk='principal') }}">Principal’s Desk</a></li>
                             <li><a href="{{ url_for('leadership_page', desk='chairman') }}">Chairman’s Desk</a></li>
@@ -79,7 +80,7 @@
                         </ul>
                     </li>
                     <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Academics <span class="caret"></span></a>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Academics <span class="caret"></span></a>
                         <ul class="dropdown-menu">
                             <li><a href="{{ url_for('college_info_page', page='programmes') }}">Programmes offered</a></li>
                             <li><a href="{{ url_for('college_info_page', page='departments') }}">Departments</a></li>
@@ -88,17 +89,23 @@
                         </ul>
                     </li>
                     <li><a href="{{ url_for('home_section', section='admissions') }}" onclick="showSection('admissions'); return false;">Admissions</a></li>
-                    <li><a href="{{ url_for('college_info_page', page='campus-life') }}">Campus Life</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Campus Life <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="{{ url_for('college_info_page', page='campus-life') }}">Campus overview</a></li>
+                            <li><a href="{{ url_for('college_info_page', page='library') }}">Library</a></li>
+                        </ul>
+                    </li>
                     <li><a href="{{ url_for('college_info_page', page='student-corner') }}">Student Corner</a></li>
                     <li><a href="{{ url_for('college_info_page', page='examinations') }}">Examinations</a></li>
                     <li><a href="{{ url_for('college_info_page', page='iqac') }}">IQAC</a></li>
+                    <li><a href="{{ url_for('college_info_page', page='alumni') }}">Alumni</a></li>
+                    <li><a href="{{ url_for('home_section', section='home') }}" onclick="showSection('home'); return false;">Gallery</a></li>
                     <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Portals <span class="caret"></span></a>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Portals <span class="caret"></span></a>
                         <ul class="dropdown-menu">
                             <li><a href="{{ url_for('student_login_page') }}">Student Login</a></li>
                             <li><a href="{{ url_for('staff_login_page') }}">Staff Login</a></li>
-                            <li><a href="{{ url_for('admin_login_page') }}">Administration Login</a></li>
-                            <li><a href="{{ url_for('college_info_page', page='alumni') }}">Alumni</a></li>
                         </ul>
                     </li>
                     <li><a href="{{ url_for('home_section', section='contact') }}" onclick="showSection('contact'); return false;">Contact Us</a></li>
@@ -109,11 +116,13 @@
 
     <!--    banner-->
     <div class="college-banner">
-        <div class="container text-center">
-            <span class="college-hero-eyebrow">Established 1893 · Nagercoil</span>
-            <h1>Scott Christian College <br> (Autonomous)</h1>
-            <p>Affiliated to Manonmaniam Sundaranar University, Tirunelveli</p>
-            <a class="btn btn-primary btn-lg" href="{{ url_for('college_info_page', page='admissions') }}">Admissions information</a>
+        <div class="container">
+            <div class="college-banner-content">
+                <span class="college-hero-eyebrow">Established 1893 · Nagercoil</span>
+                <h1>Scott Christian College <br> (Autonomous)</h1>
+                <p>Affiliated to Manonmaniam Sundaranar University, Tirunelveli</p>
+                <a class="btn btn-primary btn-lg" href="{{ url_for('college_info_page', page='admissions') }}">Admissions information</a>
+            </div>
         </div>
     </div>
 
@@ -175,7 +184,7 @@
     {% endif %}
 
     <!--    main-->
-    <div class="main-content">
+    <div class="main-content" id="main-content" tabindex="-1">
         <section id="home" class="section active-section">
             <div class="container">
                 <div class="panel panel-default">
@@ -303,54 +312,104 @@
             <div class="container">
                 <div class="page-header">
                     <h1>About Scott Christian College</h1>
+                    <p class="lead">Our history, educational purpose, and campus.</p>
                 </div>
 
-                <div class="panel panel-primary">
-                    <div class="panel-body">
-                        <p>Scott Christian College traces its history to 1893 and serves students in Nagercoil through
-                            autonomous arts and science programmes.</p>
-                        <hr>
-                        <h3>Vision</h3>
-                        <p>Social upliftment and life transformation through education.</p>
+                <div class="about-history-layout">
+                    <aside class="about-sidebar" aria-label="College vision and mission">
+                        <h2 class="about-sidebar-title">Scott Christian College</h2>
 
-                        <h3>Mission</h3>
-                        <p>The college’s mission emphasizes innovative teaching, outcome-based learning, holistic student
-                            development, academic partnerships, vocational skills, and professional ethics.</p>
+                        <details class="about-detail">
+                            <summary>Vision</summary>
+                            <div class="about-detail-body">
+                                <p>To be a widely respected educational institution that advances social upliftment and transforms lives through education.</p>
+                            </div>
+                        </details>
 
-                        <h3>Motto</h3>
-                        <blockquote>The Truth Shall Make You Free</blockquote>
-                    </div>
-                </div>
+                        <details class="about-detail">
+                            <summary>Mission</summary>
+                            <div class="about-detail-body">
+                                <ul>
+                                    <li>Teach through innovative learning methods.</li>
+                                    <li>Support strong learning outcomes for every student.</li>
+                                    <li>Offer relevant curricula and holistic development.</li>
+                                    <li>Build partnerships with institutions of excellence.</li>
+                                    <li>Develop vocational, life, and professional skills.</li>
+                                </ul>
+                            </div>
+                        </details>
 
-                <div class="row program-grid">
-                    <div class="col-md-6">
-                        <div class="panel panel-default">
-                            <div class="panel-heading"><strong>College Details</strong></div>
-                            <ul class="list-group">
-                                <li class="list-group-item"><strong>Established:</strong> 1893</li>
-                                <li class="list-group-item"><strong>Affiliation:</strong> Manonmaniam Sundaranar University, Tirunelveli</li>
-                                <li class="list-group-item"><strong>Accreditation:</strong> NAAC A+ · CGPA 3.26</li>
-                                <li class="list-group-item"><strong>Location:</strong> Nagercoil, Tamil Nadu</li>
-                            </ul>
+                        <details class="about-detail" open>
+                            <summary>Objectives</summary>
+                            <div class="about-detail-body">
+                                <ul>
+                                    <li>Build a culture of self-learning with updated strategies.</li>
+                                    <li>Assess learning outcomes and expand applied courses.</li>
+                                    <li>Prepare students for careers through guidance and placement training.</li>
+                                    <li>Develop creativity, problem-solving, and life skills.</li>
+                                </ul>
+                            </div>
+                        </details>
+
+                        <figure class="about-sidebar-photo">
+                            <img src="{{ url_for('static', filename='images/ScottCollegeAdmission2.jpg') }}" alt="Main academic building at Scott Christian College" loading="lazy">
+                            <figcaption>College campus</figcaption>
+                        </figure>
+                        <figure class="about-sidebar-photo">
+                            <img src="{{ url_for('static', filename='images/ScottCollegeAdmission1.jpg') }}" alt="Entrance arch at Scott Christian College" loading="lazy">
+                            <figcaption>College entrance</figcaption>
+                        </figure>
+                    </aside>
+
+                    <article class="about-history">
+                        <header class="about-history-heading">
+                            <span class="about-history-kicker">Institutional history</span>
+                            <h2>Scott Christian College (Autonomous), Nagercoil</h2>
+                            <p>Affiliated to Manonmaniam Sundaranar University, Tirunelveli</p>
+                        </header>
+                        <div class="about-history-copy">
+                            <p>The college traces its roots to a school established in 1809 at Mylaudy by Rev. William Tobias Ringeltaube, a missionary of the London Missionary Society in South Travancore.</p>
+                            <p>In 1893, the school was elevated to a Second Grade College affiliated with the University of Madras. It began with twelve students, led by its first Principal, Rev. Dr. James Duthie. A science block was built between 1908 and 1910, and the library had grown to about 4,000 volumes by 1924.</p>
+                            <p>In 1927, G. H. Marsden became Principal. Women students began joining regular batches that year, and compulsory games were introduced for men students. Scott Christian College became the University of Madras's first mofussil college to make physical education compulsory for men and appoint a qualified physical director.</p>
+                            <p>After the University of Travancore was established in 1938, the college joined its academic system. Degree courses began in 1950 with Mathematics and History. Chemistry followed in 1952, Economics and Physics in 1954, Zoology in 1956, and Botany in 1966. The degree classes moved to the new campus in 1970–71.</p>
+                            <p>Academic programmes continued to expand across arts, science, and commerce. Postgraduate courses began in 1971, and research activity grew from the recognition of Economics as a research centre in 1990 to additional subjects over the following decades.</p>
+                            <p>Autonomous status was conferred in April 2005. A separate examination block opened in 2015. Today, Scott Christian College serves students in Nagercoil as an autonomous institution affiliated with Manonmaniam Sundaranar University.</p>
                         </div>
-                    </div>
-
-                    <div class="col-md-6">
-                        <div class="panel panel-default">
-                            <div class="panel-heading"><strong>Campus Facilities</strong></div>
-                            <ul class="list-group">
-                                <li class="list-group-item"><a href="{{ url_for('college_info_page', page='campus-life') }}">Campus life and facilities</a></li>
-                                <li class="list-group-item"><a href="{{ url_for('college_info_page', page='departments') }}">Academic departments</a></li>
-                                <li class="list-group-item"><a href="{{ url_for('college_info_page', page='programmes') }}">Programmes offered</a></li>
-                                <li class="list-group-item"><a href="{{ url_for('college_info_page', page='research') }}">Research</a></li>
-                            </ul>
+                        <div class="about-current-facts">
+                            <span><strong>School founded</strong>1809 · Mylaudy</span>
+                            <span><strong>College established</strong>1893</span>
+                            <span><strong>Autonomous status</strong>April 2005</span>
+                            <span><strong>Accreditation</strong>NAAC A+ · CGPA 3.26</span>
                         </div>
-                    </div>
+                    </article>
                 </div>
 
-                <div class="text-center">
-                    <a class="btn btn-primary program-btn" href="{{ url_for('college_info_page', page='programmes') }}">View programmes</a>
-                </div>
+                <section class="about-campus-maps" aria-labelledby="campus-maps-heading">
+                    <div class="page-header">
+                        <h2 id="campus-maps-heading">Campus maps</h2>
+                        <p class="lead">Explore the college grounds and the main block floor plans.</p>
+                    </div>
+                    <div class="about-map-grid">
+                        <figure class="about-map-card">
+                            <a href="{{ url_for('static', filename='images/SCC-COLLEGE-MAP_1-683x1024.jpg') }}" target="_blank" rel="noopener">
+                                <img src="{{ url_for('static', filename='images/SCC-COLLEGE-MAP_1-683x1024.jpg') }}" alt="Scott Christian College campus map with building and facility locations" loading="lazy">
+                            </a>
+                            <figcaption class="sr-only">Scott Christian College campus map</figcaption>
+                        </figure>
+                        <figure class="about-map-card">
+                            <a href="{{ url_for('static', filename='images/SCC-COLLEGE-MAP_2-683x1024.jpg') }}" target="_blank" rel="noopener">
+                                <img src="{{ url_for('static', filename='images/SCC-COLLEGE-MAP_2-683x1024.jpg') }}" alt="Main block ground floor plan with room and department locations" loading="lazy">
+                            </a>
+                            <figcaption class="sr-only">Main Block ground floor map</figcaption>
+                        </figure>
+                        <figure class="about-map-card">
+                            <a href="{{ url_for('static', filename='images/SCC-COLLEGE-MAP_3-683x1024.jpg') }}" target="_blank" rel="noopener">
+                                <img src="{{ url_for('static', filename='images/SCC-COLLEGE-MAP_3-683x1024.jpg') }}" alt="Main block first floor plan with room and department locations" loading="lazy">
+                            </a>
+                            <figcaption class="sr-only">Main Block first floor map</figcaption>
+                        </figure>
+                    </div>
+                </section>
             </div>
         </section>
 

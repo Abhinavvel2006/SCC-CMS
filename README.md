@@ -41,7 +41,7 @@ If PHP is not installed at `C:\xampp\php\php.exe`, use the PHP executable bundle
 - `/student-login`, `/student`, `/staff-login`, `/staff`
 - `/admin-login`, `/admin`
 - `/account/setup?token=...` one-time student password setup
-- `/college/about`, `/college/admissions`, `/college/programmes`, `/college/departments`, `/college/campus-life`, `/college/student-corner`, `/college/examinations`, `/college/iqac`, `/college/research`, `/college/academic-calendar`, `/college/alumni`, and `/college/library` locally rendered information pages
+- `/college/about` redirects to the homepage About Us section; `/college/admissions`, `/college/programmes`, `/college/departments`, `/college/campus-life`, `/college/student-corner`, `/college/examinations`, `/college/iqac`, `/college/research`, `/college/academic-calendar`, `/college/alumni`, and `/college/library` are local information pages
 - `/leadership` and `/administration` local overview pages; `/read-more` redirects to the matching local information page
 
 ## Deployment notes
