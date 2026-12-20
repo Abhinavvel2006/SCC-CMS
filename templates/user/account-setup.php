@@ -8,14 +8,9 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body class="responsive-content-page">
-    <main class="responsive-page-shell account-setup-shell">
-        <header class="responsive-page-header">
-            <a class="responsive-page-brand" href="{{ url_for('index') }}">
-                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Scott Christian College">
-                <span><strong>Scott Christian College</strong><small>Student Portal Setup</small></span>
-            </a>
-            <a class="btn btn-default" href="{{ url_for('student_login_page') }}">Student Login</a>
-        </header>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- shared-site-navigation -->
+    <main class="responsive-page-shell account-setup-shell" id="main-content" tabindex="-1">
 
         {% if flashes %}
         <div class="account-setup-flashes">
@@ -53,5 +48,7 @@
             {% endif %}
         </section>
     </main>
+    <!-- shared-site-footer -->
+    <!-- shared-site-navigation-scripts -->
 </body>
 </html>

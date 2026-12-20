@@ -4,6 +4,7 @@ require_once __DIR__ . '/lib/helpers.php';
 require_once __DIR__ . '/lib/db.php';
 require_once __DIR__ . '/lib/template.php';
 require_once __DIR__ . '/lib/college_content.php';
+require_once __DIR__ . '/lib/public_site_content.php';
 
 start_app_session();
 
@@ -211,11 +212,11 @@ function localize_scott_link(string $url): string
     return template_route('college_info_page', ['page' => 'about']);
 }
 
-if ($path === '/' && $method === 'GET') {
-    $collegeUpdates = [];
-    $departments = [];
+if ($path === '/api/home-summary' && $method === 'GET') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, max-age=0');
+
     try {
-        ensure_college_updates_table();
         $collegeUpdates = db()->query(
             'SELECT update_id, title, category, details, link_url, published_at
              FROM college_updates
@@ -227,13 +228,23 @@ if ($path === '/' && $method === 'GET') {
         }
         unset($update);
         $departments = db()->query('SELECT department_id, department_name FROM department ORDER BY department_name')->fetchAll();
+        echo json_encode([
+            'updates' => $collegeUpdates,
+            'departments' => $departments,
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     } catch (Throwable $error) {
-        error_log('College updates error: ' . $error->getMessage());
+        http_response_code(503);
+        error_log('Homepage summary error: ' . $error->getMessage());
+        echo json_encode(['updates' => [], 'departments' => []]);
     }
+    exit;
+}
+
+if ($path === '/' && $method === 'GET') {
     render_template(__DIR__ . '/templates/user/index.php', [
         'flashes' => app_flash(),
-        'college_updates' => $collegeUpdates,
-        'departments' => $departments,
+        'college_updates' => [],
+        'departments' => [],
     ]);
     exit;
 }
@@ -471,41 +482,7 @@ if ($path === '/staff-logout' && $method === 'POST') {
 
 if ($path === '/leadership' && $method === 'GET') {
     $desk = trim($_GET['desk'] ?? 'principal');
-    $desks = [
-        'principal' => [
-            'title' => "Principal's Desk",
-            'subtitle' => 'Department of English & Centre for Research',
-            'name' => 'Dr. J. G. Duresh · Principal-in-Charge',
-            'initials' => 'JD',
-            'photo' => 'images/principal-jg-duresh.jpg',
-            'message_paragraphs' => [
-                'Dr. J. G. Duresh is a distinguished academician and educational administrator associated with the Department of English and Centre for Research at Scott Christian College (Autonomous), Nagercoil. His career has been marked by dedicated teaching, sustained research and active intellectual engagement.',
-                'He is guided by the institution’s motto, “The Truth Shall Make You Free,” and its vision of liberal Christian education focused on academic excellence, moral integrity, critical thinking and holistic development.',
-                'As Principal-in-Charge, Dr. Duresh upholds the institution’s commitment to academic quality, ethical formation, research and social service, providing leadership that honours the College’s past, strengthens its present and inspires its future while responding thoughtfully to the evolving needs of contemporary higher education.',
-            ],
-        ],
-        'chairman' => [
-            'title' => "Chairman's Desk",
-            'subtitle' => 'College Leadership',
-            'name' => 'Chairman’s Office',
-            'initials' => 'CH',
-            'body' => 'This local page introduces the Chairman’s Desk. Current officeholder details and approved notices have not been added to this project.',
-        ],
-        'bursar' => [
-            'title' => "Bursar's Desk",
-            'subtitle' => 'College Leadership',
-            'name' => 'Bursar’s Office',
-            'initials' => 'BU',
-            'body' => 'This local page introduces the Bursar’s Desk. Current officeholder details and approved notices have not been added to this project.',
-        ],
-        'iqac-coordinator' => [
-            'title' => 'IQAC Coordinator',
-            'subtitle' => 'Quality Assurance',
-            'name' => 'IQAC',
-            'initials' => 'IQ',
-            'body' => 'This local page introduces the Internal Quality Assurance Cell. Current reports and approved notices have not been added to this project.',
-        ],
-    ];
+    $desks = leadership_desks();
     if (!array_key_exists($desk, $desks)) {
         $desk = 'principal';
     }
@@ -518,14 +495,7 @@ if ($path === '/leadership' && $method === 'GET') {
 
 if ($path === '/administration' && $method === 'GET') {
     $section = trim($_GET['section'] ?? 'governing-body');
-    $pages = [
-        'governing-body' => ['title' => 'Governing Body', 'eyebrow' => 'Institutional Governance', 'summary' => 'This local overview introduces the college governing body. Current membership and approved records have not been added to this project.'],
-        'academic-council' => ['title' => 'Academic Council', 'eyebrow' => 'Academic Governance', 'summary' => 'This local overview introduces the Academic Council. Current membership and approved records have not been added to this project.'],
-        'board-of-studies' => ['title' => 'Board of Studies', 'eyebrow' => 'Department Academics', 'summary' => 'This local overview introduces Boards of Studies. Current membership and approved records have not been added to this project.'],
-        'finance-committee' => ['title' => 'Finance Committee', 'eyebrow' => 'Financial Administration', 'summary' => 'This local overview introduces the Finance Committee. Current membership and approved records have not been added to this project.'],
-        'committees' => ['title' => 'College Committees', 'eyebrow' => 'Institutional Committees', 'summary' => 'This local overview introduces college committees. Current membership and approved records have not been added to this project.'],
-        'bursar-desk' => ['title' => "Bursar's Desk", 'eyebrow' => 'Institutional Administration', 'summary' => 'This local page introduces the Bursar’s Desk. Current officeholder details have not been added to this project.'],
-    ];
+    $pages = administration_pages();
     if (!array_key_exists($section, $pages)) {
         $section = 'governing-body';
     }

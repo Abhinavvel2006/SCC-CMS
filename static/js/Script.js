@@ -21,8 +21,8 @@ function showSection(sectionId) {
             window.location.hash = sectionId;
         }
     }
-    if (window.jQuery) {
-        $('.navbar-collapse').collapse('hide');
+    if (typeof window.closeSiteNavigation === 'function') {
+        window.closeSiteNavigation();
     }
     window.scrollTo({
         top: 0,
@@ -56,6 +56,21 @@ document.addEventListener('DOMContentLoaded', function () {
     showSection(initialSection);
 });
 
+window.addEventListener('hashchange', function () {
+    const sectionId = window.location.hash.substring(1);
+    const section = document.getElementById(sectionId);
+    if (!section || !section.classList.contains('section')) {
+        return;
+    }
+
+    hideAllSections();
+    section.classList.add('active-section');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (typeof window.closeSiteNavigation === 'function') {
+        window.closeSiteNavigation();
+    }
+});
+
 
 // admin section
 (function () {
@@ -80,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 mobileSidebar &&
                 mobileSidebar.classList.contains("in")
             ) {
-                window.jQuery(mobileSidebar).collapse("hide");
+                mobileSidebar.classList.remove("in");
             }
 
         });

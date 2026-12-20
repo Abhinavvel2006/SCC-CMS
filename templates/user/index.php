@@ -11,7 +11,7 @@
 
 </head>
 
-<body class="college-public-site" data-app-base="{{ app_base }}">
+<body class="college-public-site" data-app-base="{{ app_base }}" data-home-summary-url="{{ app_base }}/api/home-summary">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="reference-news-strip">
         <div class="container-fluid">
@@ -21,110 +21,7 @@
             </div>
         </div>
     </div>
-    <nav class="navbar navbar-inverse" aria-label="Main site navigation">
-        <div class="container-fluid">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle site navigation">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-
-                <div class="college-header-bar">
-                    <a class="navbar-brand college-brand" href="{{ url_for('home_section', section='home') }}" onclick="showSection('home'); return false;">
-                        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="College Logo">
-                        <span>
-                            <strong>Scott Christian College</strong>
-                            <small>Autonomous Arts and Science College</small>
-                            <em>Affiliated to Manonmaniam Sundaranar University, Tirunelveli</em>
-                        </span>
-                    </a>
-
-                    <div class="college-header-meta">
-                        <div class="college-header-item">
-                            <span class="glyphicon glyphicon-earphone"></span>
-                            <div>
-                                <strong>Contact</strong>
-                            <small>04652-235240</small>
-                            </div>
-                        </div>
-                        <div class="college-header-item">
-                            <img src="{{ url_for('static', filename='images/NAAC.png') }}" alt="NAAC Accreditation" width="50px" height="50px">
-                            <div>
-                                <strong>NAAC Accreditation: A+</strong>
-                                <small>CGPA: 3.26</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="collapse navbar-collapse" id="mainNavbar">
-                <ul class="nav navbar-nav navbar-right">
-                    <li><a href="{{ url_for('home_section', section='home') }}" onclick="showSection('home'); return false;"><span class="glyphicon glyphicon-home"></span>
-                            Home</a></li>
-                    <li><a href="{{ url_for('home_section', section='about') }}" onclick="showSection('about'); return false;">About Us</a></li>
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Administration <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="{{ url_for('leadership_page', desk='principal') }}">Principal’s Desk</a></li>
-                            <li><a href="{{ url_for('leadership_page', desk='chairman') }}">Chairman’s Desk</a></li>
-                            <li><a href="{{ url_for('administration_page', section='governing-body') }}">Governing Body</a></li>
-                            <li><a href="{{ url_for('administration_page', section='academic-council') }}">Academic Council</a></li>
-                            <li><a href="{{ url_for('administration_page', section='board-of-studies') }}">Board of Studies</a></li>
-                            <li><a href="{{ url_for('administration_page', section='finance-committee') }}">Finance Committee</a></li>
-                            <li><a href="{{ url_for('administration_page', section='committees') }}">Committees</a></li>
-                            <li><a href="{{ url_for('administration_page', section='bursar-desk') }}">Bursar’s Desk</a></li>
-                            <li><a href="{{ url_for('college_info_page', page='about') }}">College profile</a></li>
-                        </ul>
-                    </li>
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Academics <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="{{ url_for('college_info_page', page='programmes') }}">Programmes offered</a></li>
-                            <li><a href="{{ url_for('college_info_page', page='departments') }}">Departments</a></li>
-                            <li><a href="{{ url_for('college_info_page', page='research') }}">Research</a></li>
-                            <li><a href="{{ url_for('college_info_page', page='academic-calendar') }}">Academic Calendar</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="{{ url_for('home_section', section='admissions') }}" onclick="showSection('admissions'); return false;">Admissions</a></li>
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Campus Life <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="{{ url_for('college_info_page', page='campus-life') }}">Campus overview</a></li>
-                            <li><a href="{{ url_for('college_info_page', page='library') }}">Library</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="{{ url_for('college_info_page', page='student-corner') }}">Student Corner</a></li>
-                    <li><a href="{{ url_for('college_info_page', page='examinations') }}">Examinations</a></li>
-                    <li><a href="{{ url_for('college_info_page', page='iqac') }}">IQAC</a></li>
-                    <li><a href="{{ url_for('college_info_page', page='alumni') }}">Alumni</a></li>
-                    <li><a href="{{ url_for('home_section', section='home') }}" onclick="showSection('home'); return false;">Gallery</a></li>
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Portals <span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="{{ url_for('student_login_page') }}">Student Login</a></li>
-                            <li><a href="{{ url_for('staff_login_page') }}">Staff Login</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="{{ url_for('home_section', section='contact') }}" onclick="showSection('contact'); return false;">Contact Us</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <!--    banner-->
-    <div class="college-banner">
-        <div class="container">
-            <div class="college-banner-content">
-                <span class="college-hero-eyebrow">Established 1893 · Nagercoil</span>
-                <h1>Scott Christian College <br> (Autonomous)</h1>
-                <p>Affiliated to Manonmaniam Sundaranar University, Tirunelveli</p>
-                <a class="btn btn-primary btn-lg" href="{{ url_for('college_info_page', page='admissions') }}">Admissions information</a>
-            </div>
-        </div>
-    </div>
+    <!-- shared-site-navigation -->
 
     <!-- Chatbot -->
     <div class="chatbot-container">
@@ -187,77 +84,34 @@
     <div class="main-content" id="main-content" tabindex="-1">
         <section id="home" class="section active-section">
             <div class="container">
-                <div class="panel panel-default">
-                    <div class="panel-heading text-center">
-                        <h3 class="panel-title"><strong>Campus Gallery</strong></h3>
-                    </div>
-
-                    <div class="panel-body">
-                        <div id="homeCarousel" class="carousel slide" data-ride="carousel">
-                            <ol class="carousel-indicators">
-                                <li data-target="#homeCarousel" data-slide-to="0" class="active"></li>
-                                <li data-target="#homeCarousel" data-slide-to="1"></li>
-                                <li data-target="#homeCarousel" data-slide-to="2"></li>
-                                <li data-target="#homeCarousel" data-slide-to="3"></li>
-                                <li data-target="#homeCarousel" data-slide-to="4"></li>
-                                <li data-target="#homeCarousel" data-slide-to="5"></li>
-                            </ol>
-
-                            <div class="carousel-inner">
-                                <div class="item active">
-                                    <img src="{{ url_for('static', filename='images/campus-event-1.jpg') }}" alt="College campus event">
-                                </div>
-                                <div class="item">
-                                    <img src="{{ url_for('static', filename='images/campus-event-2.jpg') }}" alt="Campus programme">
-                                </div>
-                                <div class="item">
-                                    <img src="{{ url_for('static', filename='images/campus-event-3.jpg') }}" alt="College ceremony">
-                                </div>
-                                <div class="item">
-                                    <img src="{{ url_for('static', filename='images/campus-event-4.jpg') }}" alt="College gathering">
-                                </div>
-                                <div class="item">
-                                    <img src="{{ url_for('static', filename='images/campus-event-5.jpg') }}" alt="Campus activity">
-                                </div>
-                                <div class="item">
-                                    <img src="{{ url_for('static', filename='images/campus-event-6.jpg') }}" alt="Graduation event">
-                                </div>
-                            </div>
-
-                            <a class="left carousel-control" href="#homeCarousel" data-slide="prev">
-                                <span class="glyphicon glyphicon-chevron-left"></span>
-                            </a>
-                            <a class="right carousel-control" href="#homeCarousel" data-slide="next">
-                                <span class="glyphicon glyphicon-chevron-right"></span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
                 <div class="row home-overview">
                     <div class="col-md-8">
-                        <div class="jumbotron welcome-box">
-                            <h2>Welcome to Scott Christian College</h2>
-                            <p>Scott Christian College combines its long educational history with a mission centred on
-                                learning, student development, and service.</p>
-                            <p><button class="btn btn-primary btn-lg" onclick="showSection('about')">About the College</button>
-                            </p>
-                        </div>
+                        <section class="home-welcome-card" aria-labelledby="home-welcome-title">
+                            <span class="home-overview-kicker">Established 1893 · Nagercoil</span>
+                            <h1 id="home-welcome-title">Welcome to Scott Christian College</h1>
+                            <p>Scott Christian College combines its long educational history with a mission centred on learning, student development, and service.</p>
+                            <div class="home-overview-actions">
+                                <button class="btn btn-primary btn-lg" type="button" onclick="showSection('about')">About the College</button>
+                            </div>
+                        </section>
                     </div>
 
                     <div class="col-md-4">
-                        <div class="panel panel-primary">
-                            <div class="panel-heading">
-                                <h3 class="panel-title">Quick Information</h3>
+                        <aside class="quick-info-card" aria-labelledby="quick-info-title">
+                            <div class="quick-info-card-heading">
+                                <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+                                <div>
+                                    <span class="quick-info-kicker">College snapshot</span>
+                                    <h2 id="quick-info-title">Quick Information</h2>
+                                </div>
                             </div>
-                            <div class="panel-body">
-                                <p><strong>Established:</strong> 1893</p>
-                                <p><strong>Affiliated to:</strong> Manonmaniam Sundaranar University</p>
-                                <p><strong>NAAC:</strong> A+ · CGPA 3.26</p>
-                                <button class="btn btn-primary btn-block"
-                                    onclick="showSection('admissions')">Admissions</button>
-                            </div>
-                        </div>
+                            <dl class="quick-info-list">
+                                <div><dt>Established</dt><dd>1893</dd></div>
+                                <div><dt>Affiliated to</dt><dd>Manonmaniam Sundaranar University</dd></div>
+                                <div><dt>NAAC accreditation</dt><dd>A+ · CGPA 3.26</dd></div>
+                            </dl>
+                            <button class="btn btn-primary btn-block" type="button" onclick="showSection('admissions')">Admissions</button>
+                        </aside>
                     </div>
                 </div>
 
@@ -275,31 +129,15 @@
                         <div class="panel panel-default reference-events">
                             <div class="panel-heading"><strong>News and Events</strong></div>
                             <div class="panel-body">
-                                <div class="reference-events-marquee">
-                                    {% if college_updates %}
-                                    {% for update in college_updates %}
+                                <div class="reference-events-marquee" id="home-updates" aria-live="polite">
                                     <div class="reference-event">
-                                        <span class="glyphicon glyphicon-calendar"></span>
+                                        <span class="glyphicon glyphicon-calendar" aria-hidden="true"></span>
                                         <div>
-                                            <small class="update-category">{{ update.category }}</small>
-                                            <h4>{{ update.title }}</h4>
-                                            <p>{{ update.details }}</p>
-                                            {% if update.link_url %}
-                                            <a href="{{ update.link_url }}" target="_blank" rel="noopener">Open Notice</a>
-                                            {% endif %}
+                                            <small class="update-category">College updates</small>
+                                            <h4>Loading college notices…</h4>
+                                            <p>The college homepage is ready while current notices load.</p>
                                         </div>
                                     </div>
-                                    {% endfor %}
-                                    {% else %}
-                                    <div class="reference-event">
-                                        <span class="glyphicon glyphicon-calendar"></span>
-                                        <div>
-                                            <small class="update-category">Local updates</small>
-                                            <h4>No notices published</h4>
-                                            <p>College announcements will appear here after they are added in the local admin area.</p>
-                                        </div>
-                                    </div>
-                                    {% endif %}
                                 </div>
                             </div>
                         </div>
@@ -776,60 +614,8 @@
         </section>
     </div>
 
-    <footer class="college-footer">
-        <div class="container">
-            <!-- Footer Header -->
-            <div class="footer-header">
-                <h3>Scott Christian College</h3>
-                <p>Autonomous Arts and Science College · Nagercoil</p>
-            </div>
-
-            <div class="row footer-content">
-                <!-- Navigation Links -->
-                <div class="col-md-4 col-sm-6 footer-section">
-                    <h4>Quick Navigation</h4>
-                    <ul>
-                        <li><a href="{{ url_for('home_section', section='about') }}" onclick="showSection('about'); return false;">About Us</a></li>
-                        <li><a href="{{ url_for('college_info_page', page='programmes') }}">Programmes</a></li>
-                        <li><a href="{{ url_for('home_section', section='admissions') }}" onclick="showSection('admissions'); return false;">Admissions</a></li>
-                        <li><a href="{{ url_for('student_login_page') }}">Student Portal</a></li>
-                        <li><a href="{{ url_for('home_section', section='contact') }}" onclick="showSection('contact'); return false;">Contact</a></li>
-                    </ul>
-                </div>
-
-                <!-- Contact Information -->
-                <div class="col-md-4 col-sm-6 footer-section">
-                    <h4>Contact Information</h4>
-                    <p><span class="glyphicon glyphicon-map-marker"></span> <strong>Address</strong><br>K.P. Road, Nagercoil, Tamil Nadu - 629003</p>
-                    <p><span class="glyphicon glyphicon-phone"></span> <strong>Phone</strong><br><a href="tel:+914652235240">04652-235240</a></p>
-                </div>
-
-                <!-- Send Message Section -->
-                <div class="col-md-4 col-sm-6 footer-section">
-                    <h4>Send Message</h4>
-                    <p>Send your queries to our college desk:</p>
-                    <p>
-                        <span class="glyphicon glyphicon-envelope"></span> <strong>Email</strong><br>
-                        <a href="mailto:sccprincipal@yahoo.com" class="footer-email">sccprincipal@yahoo.com</a>
-                    </p>
-                    <p class="footer-notice">Contact the college for current office information.</p>
-                </div>
-            </div>
-
-            <!-- Footer Bottom -->
-            <div class="footer-bottom">
-                <p>
-                    <strong>Scott Christian College</strong> | Established 1893
-                </p>
-                <p>
-                    &copy; {{ current_year }} Scott Christian College. All rights reserved.
-                </p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="{{ url_for('static', filename='bootstrap-3.3.7-dist/js/bootstrap.min.js') }}"></script>
+    <!-- shared-site-footer -->
+    <!-- shared-site-navigation-scripts -->
     <script src="{{ url_for('static', filename='js/Script.js') }}"></script>
 </body>
 

@@ -268,5 +268,20 @@ function render_template(string $path, array $context = []): void
         'current_year' => date('Y'),
     ], $context);
 
+    $partials = [
+        '<!-- shared-site-navigation -->' => __DIR__ . '/../templates/user/site-navigation.php',
+        '<!-- shared-site-navigation-scripts -->' => __DIR__ . '/../templates/user/site-navigation-scripts.php',
+        '<!-- shared-site-footer -->' => __DIR__ . '/../templates/user/site-footer.php',
+    ];
+    foreach ($partials as $marker => $partialPath) {
+        if (!str_contains($template, $marker)) {
+            continue;
+        }
+        $partial = file_get_contents($partialPath);
+        if ($partial !== false) {
+            $template = str_replace($marker, template_process($partial, $context), $template);
+        }
+    }
+
     echo template_process($template, $context);
 }

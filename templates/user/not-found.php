@@ -4,10 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Page Not Found | Scott Christian College</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap-3.3.7-dist/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body class="responsive-content-page">
-    <main class="responsive-page-shell">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- shared-site-navigation -->
+    <main class="responsive-page-shell" id="main-content" tabindex="-1">
         <section class="responsive-page-content">
             <span class="responsive-eyebrow">404</span>
             <h1>Page not found</h1>
@@ -15,5 +18,7 @@
             <a class="btn btn-primary" href="{{ url_for('index') }}">Return to the college home page</a>
         </section>
     </main>
+    <!-- shared-site-footer -->
+    <!-- shared-site-navigation-scripts -->
 </body>
 </html>

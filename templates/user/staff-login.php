@@ -8,7 +8,9 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body class="role-login-page staff-role-login">
-    <main class="role-login-shell">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- shared-site-navigation -->
+    <main class="role-login-shell" id="main-content" tabindex="-1">
         <a class="role-login-brand" href="/">
             <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Scott Christian College">
             <span>
@@ -42,5 +44,7 @@
             <a class="role-login-back" href="/">&larr; Back to College Website</a>
         </article>
     </main>
+    <!-- shared-site-footer -->
+    <!-- shared-site-navigation-scripts -->
 </body>
 </html>

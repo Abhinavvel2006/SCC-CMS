@@ -8,16 +8,11 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body class="responsive-content-page">
-    <main class="responsive-page-shell">
-        <header class="responsive-page-header">
-            <a class="responsive-page-brand" href="{{ url_for('index') }}">
-                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Scott Christian College">
-                <span><strong>Scott Christian College</strong><small>College Leadership</small></span>
-            </a>
-            <a class="btn btn-default" href="{{ url_for('index') }}">Home</a>
-        </header>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- shared-site-navigation -->
+    <main class="responsive-page-shell" id="main-content" tabindex="-1">
 
-        <section class="responsive-page-hero">
+        <header class="responsive-page-heading">
             <div>
                 <span class="responsive-eyebrow">Leadership</span>
                 <h1>{{ desk.title }}</h1>
@@ -28,11 +23,11 @@
                 <select id="leadership-desk" name="desk" class="form-control" onchange="this.form.submit()">
                     <option value="principal" {% if selected_desk == 'principal' %}selected{% endif %}>Principal's Desk</option>
                     <option value="chairman" {% if selected_desk == 'chairman' %}selected{% endif %}>Chairman's Desk</option>
-                    <option value="bursar" {% if selected_desk == 'bursar' %}selected{% endif %}>Bursar's Desk</option>
+                    <option value="correspondent" {% if selected_desk == 'correspondent' %}selected{% endif %}>Correspondent's Desk</option>
                     <option value="iqac-coordinator" {% if selected_desk == 'iqac-coordinator' %}selected{% endif %}>IQAC Coordinator</option>
                 </select>
             </form>
-        </section>
+        </header>
 
         <section class="responsive-page-content">
             <article class="desk-profile-card">
@@ -43,9 +38,8 @@
                 {% endif %}
                 <div>
                     <span class="responsive-eyebrow">{{ desk.name }}</span>
-                    <h2>{{ desk.title }}</h2>
                     {% if desk.message_paragraphs %}
-                    <h3 class="desk-message-heading">Principal's message</h3>
+                    <h2 class="desk-message-heading">Message</h2>
                     <div class="desk-message-copy">
                         {% for paragraph in desk.message_paragraphs %}
                         <p>{{ paragraph }}</p>
@@ -56,8 +50,27 @@
                     {% endif %}
                 </div>
             </article>
+            {% if desk.highlights %}
+            <section class="leadership-highlights" aria-labelledby="leadership-highlights-title">
+                <div class="section-heading">
+                    <span class="responsive-eyebrow">A shared mission</span>
+                    <h2 id="leadership-highlights-title">Leadership priorities</h2>
+                </div>
+                <div class="leadership-highlight-grid">
+                    {% for highlight in desk.highlights %}
+                    <article class="leadership-highlight-card">
+                        <span class="glyphicon {{ highlight.icon }}" aria-hidden="true"></span>
+                        <h3>{{ highlight.title }}</h3>
+                        <p>{{ highlight.body }}</p>
+                    </article>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
             <a class="btn btn-primary" href="{{ url_for('home_section', section='contact') }}">Contact the college</a>
         </section>
     </main>
+    <!-- shared-site-footer -->
+    <!-- shared-site-navigation-scripts -->
 </body>
 </html>

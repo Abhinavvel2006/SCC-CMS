@@ -8,23 +8,17 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body class="responsive-content-page">
-    <main class="responsive-page-shell">
-        <header class="responsive-page-header">
-            <a class="responsive-page-brand" href="{{ url_for('index') }}">
-                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Scott Christian College">
-                <span><strong>Scott Christian College</strong><small>College Information</small></span>
-            </a>
-            <a class="btn btn-default" href="{{ url_for('index') }}">Home</a>
-        </header>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- shared-site-navigation -->
+    <main class="responsive-page-shell" id="main-content" tabindex="-1">
 
-        <section class="responsive-page-hero college-info-hero">
+        <header class="responsive-page-heading">
             <div>
                 <span class="responsive-eyebrow">{{ page.eyebrow }}</span>
                 <h1>{{ page.title }}</h1>
                 <p>{{ page.intro }}</p>
             </div>
-            <div class="college-info-mark" aria-hidden="true"><span class="glyphicon glyphicon-education"></span></div>
-        </section>
+        </header>
 
         <section class="responsive-page-content">
             {% if page.notice %}
@@ -52,5 +46,7 @@
             {% endif %}
         </section>
     </main>
+    <!-- shared-site-footer -->
+    <!-- shared-site-navigation-scripts -->
 </body>
 </html>
