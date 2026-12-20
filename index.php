@@ -245,6 +245,8 @@ if ($path === '/' && $method === 'GET') {
         'flashes' => app_flash(),
         'college_updates' => [],
         'departments' => [],
+        'featured_alumni' => featured_alumni_profiles(),
+        'campus_gallery_images' => campus_gallery_images(),
     ]);
     exit;
 }

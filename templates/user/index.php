@@ -117,15 +117,80 @@
 
                 <div class="row home-reference-content">
                     <div class="col-md-4">
-                        <div class="panel panel-default reference-alumni">
-                            <div class="panel-heading"><strong>Alumni</strong></div>
+                        <section class="panel panel-default featured-alumni-panel" aria-labelledby="featured-alumni-title">
+                            <div class="panel-heading"><strong id="featured-alumni-title">Notable Alumni</strong></div>
                             <div class="panel-body">
-                                <p>View the local alumni section. Reports and profiles have not been imported.</p>
-                                <a class="btn btn-default" href="{{ url_for('college_info_page', page='alumni') }}">Explore alumni</a>
-                            </div>
-                        </div>
+                                <div class="featured-alumni-carousel" data-home-carousel role="region" aria-roledescription="carousel" aria-label="Notable Scott Christian College alumni">
+                                    <div class="featured-alumni-stage">
+                                        {% for alumnus in featured_alumni %}
+                                        <figure class="{{ alumnus.slide_class }}" data-home-carousel-slide aria-roledescription="slide" aria-label="{{ alumnus.slide_label }}" aria-hidden="{{ alumnus.slide_hidden }}">
+                                            <img src="{{ url_for('static', filename=alumnus.image) }}" alt="{{ alumnus.image_alt }}" loading="lazy">
+                                            <figcaption class="featured-alumni-copy">
+                                                <small>Featured alumnus</small>
+                                                <h3>{{ alumnus.title }}</h3>
+                                                <p class="featured-alumni-meta">{{ alumnus.meta }}</p>
+                                                <p>{{ alumnus.body }}</p>
+                                            </figcaption>
+                                        </figure>
+                                        {% endfor %}
+                                    </div>
+                                    <div class="featured-alumni-controls">
+                                        <button class="featured-alumni-arrow" type="button" data-home-carousel-previous aria-label="Previous notable alumnus">
+                                            <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+                                        </button>
+                                        <span class="featured-alumni-status" data-home-carousel-status aria-live="off">1 / 5</span>
+                                        <button class="featured-alumni-rotation" type="button" data-home-carousel-rotation aria-label="Pause automatic rotation">
+                                            <span class="glyphicon glyphicon-pause" aria-hidden="true"></span>
+                                            <span class="sr-only">Pause automatic rotation</span>
+                                        </button>
+                                        <button class="featured-alumni-arrow" type="button" data-home-carousel-next aria-label="Next notable alumnus">
+                                            <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+                                        </button>
+                                    </div>
+                                    <div class="featured-alumni-indicators" role="group" aria-label="Choose a notable alumnus">
+                                        {% for alumnus in featured_alumni %}
+                                        <button class="{{ alumnus.indicator_class }}" type="button" data-home-carousel-to="{{ alumnus.slide_index }}" aria-label="Show profile {{ alumnus.slide_number }}: {{ alumnus.title }}" aria-current="{{ alumnus.indicator_current }}"></button>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                        </section>
                     </div>
-                    <div class="col-md-8">
+
+                    <div class="col-md-4">
+                        <section class="panel panel-default campus-gallery-panel" aria-labelledby="campus-gallery-title">
+                            <div class="panel-body">
+                                <div class="campus-gallery-carousel" data-home-carousel role="region" aria-roledescription="carousel" aria-label="Scott Christian College campus photos">
+                                    <div class="campus-gallery-stage">
+                                        {% for campus_image in campus_gallery_images %}
+                                        <figure class="{{ campus_image.slide_class }}" data-home-carousel-slide aria-roledescription="slide" aria-label="{{ campus_image.slide_label }}" aria-hidden="{{ campus_image.slide_hidden }}">
+                                            <img src="{{ url_for('static', filename=campus_image.image) }}" alt="{{ campus_image.image_alt }}" {% if not loop.first %}loading="lazy"{% endif %}>
+                                        </figure>
+                                        {% endfor %}
+                                    </div>
+                                    <div class="featured-alumni-controls campus-gallery-controls">
+                                        <button class="featured-alumni-arrow campus-gallery-arrow" type="button" data-home-carousel-previous aria-label="Previous college image">
+                                            <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+                                        </button>
+                                        <span class="featured-alumni-status campus-gallery-status" data-home-carousel-status aria-live="off">1 / 8</span>
+                                        <button class="featured-alumni-rotation campus-gallery-rotation" type="button" data-home-carousel-rotation aria-label="Pause automatic rotation">
+                                            <span class="glyphicon glyphicon-pause" aria-hidden="true"></span>
+                                            <span class="sr-only">Pause automatic rotation</span>
+                                        </button>
+                                        <button class="featured-alumni-arrow campus-gallery-arrow" type="button" data-home-carousel-next aria-label="Next college image">
+                                            <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+                                        </button>
+                                    </div>
+                                    <div class="featured-alumni-indicators campus-gallery-indicators" role="group" aria-label="Choose a college photo">
+                                        {% for campus_image in campus_gallery_images %}
+                                        <button class="{{ campus_image.indicator_class }}" type="button" data-home-carousel-to="{{ campus_image.slide_index }}" aria-label="Show college photo {{ campus_image.slide_number }}" aria-current="{{ campus_image.indicator_current }}"></button>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="col-md-4">
                         <div class="panel panel-default reference-events">
                             <div class="panel-heading"><strong>News and Events</strong></div>
                             <div class="panel-body">
@@ -617,6 +682,7 @@
     <!-- shared-site-footer -->
     <!-- shared-site-navigation-scripts -->
     <script src="{{ url_for('static', filename='js/Script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/home-carousel.js') }}" defer></script>
 </body>
 
 </html>

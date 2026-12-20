@@ -97,6 +97,7 @@
                     </ul>
                 </li>
                 <li><a href="{{ url_for('home_section', section='contact') }}">Contact Us</a></li>
+                <li><a href="{{ url_for('college_info_page', page='gallery') }}">Gallery</a></li>
             </ul>
         </div>
     </div>

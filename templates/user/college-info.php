@@ -25,6 +25,27 @@
             <div class="alert alert-{{ page.notice_type or 'info' }}" role="status">{{ page.notice }}</div>
             {% endif %}
 
+            {% if page.layout == 'alumni-directory' %}
+            <p class="alumni-source-note">Profiles and portraits are drawn from the <a href="{{ page.source_url }}" target="_blank" rel="noopener noreferrer">college's public Notable Alumni directory</a>.</p>
+            <div class="row local-content-grid alumni-directory-grid">
+                {% for card in page.cards %}
+                <div class="col-lg-4 col-sm-6">
+                    <article class="local-info-card alumni-profile-card">
+                        <div class="alumni-profile-media">
+                            {% if card.image %}
+                            <img src="{{ url_for('static', filename=card.image) }}" alt="{{ card.image_alt }}" loading="lazy">
+                            {% else %}
+                            <span class="alumni-profile-placeholder"><span class="glyphicon {{ card.icon }}" aria-hidden="true"></span></span>
+                            {% endif %}
+                        </div>
+                        <p class="alumni-profile-meta">{{ card.meta }}</p>
+                        <h2>{{ card.title }}</h2>
+                        <p>{{ card.body }}</p>
+                    </article>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
             <div class="row local-content-grid college-info-grid">
                 {% for card in page.cards %}
                 <div class="col-md-6">
@@ -36,6 +57,7 @@
                 </div>
                 {% endfor %}
             </div>
+            {% endif %}
 
             {% if page.action_url %}
             <div class="college-info-actions">

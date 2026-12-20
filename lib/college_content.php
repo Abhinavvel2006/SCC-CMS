@@ -1,5 +1,263 @@
 <?php
 
+function notable_alumni_profiles(): array
+{
+    return [
+        [
+            'title' => 'Sri. E. Jacob R. Daniel',
+            'meta' => 'B.Sc. Chemistry · 1962-1972',
+            'body' => 'Retired from service as a Judge in 2014.',
+            'icon' => 'glyphicon-briefcase',
+            'image' => 'images/notable-alumni-e-jacob.jpg',
+            'image_alt' => 'Portrait of E. Jacob R. Daniel',
+        ],
+        [
+            'title' => 'Sri. Ranjan Roy Daniel',
+            'meta' => 'Scott Christian College · 1939',
+            'body' => 'Indian physicist, former TIFR director and chairman, and Padma Bhushan awardee (1992).',
+            'icon' => 'glyphicon-flash',
+            'image' => 'images/notable-alumni-ranjan-roy.jpg',
+            'image_alt' => 'Portrait of Ranjan Roy Daniel',
+        ],
+        [
+            'title' => 'Sri. M. G. Devasahayam',
+            'meta' => 'Economics · 1955-1959',
+            'body' => 'Served as a Major in the Indian Army.',
+            'icon' => 'glyphicon-star',
+            'image' => 'images/notable-alumni-mg-devasahayam.jpg',
+            'image_alt' => 'Portrait of M. G. Devasahayam',
+        ],
+        [
+            'title' => 'Dr. S. Ganesh',
+            'meta' => 'Chemistry research · 2015-2023',
+            'body' => 'Station Chemist at Kudankulam Nuclear Power Project 1 and 2, NPCIL.',
+            'icon' => 'glyphicon-tint',
+            'image' => 'images/notable-alumni-s-ganesh.jpg',
+            'image_alt' => 'Portrait of S. Ganesh',
+        ],
+        [
+            'title' => 'Dr. Rajkumar Rajan',
+            'meta' => 'Zoology',
+            'body' => 'Scientist E at the Marine Biology Regional Centre, Zoological Survey of India, Chennai.',
+            'icon' => 'glyphicon-leaf',
+            'image' => 'images/notable-alumni-rajkumar-rajan.jpg',
+            'image_alt' => 'Portrait of Rajkumar Rajan',
+        ],
+        [
+            'title' => 'Dr. Bebin A.',
+            'meta' => 'Chemistry · 2011-2016',
+            'body' => 'Studied Chemistry at Scott Christian College and is associated with Madras Christian College, Chennai.',
+            'icon' => 'glyphicon-book',
+        ],
+        [
+            'title' => 'Sri. P. Michael Vethasiromony, IAS',
+            'meta' => 'B.Sc. Botany · 1969-1972',
+            'body' => 'Served in the Indian Forest Service and IAS; later led RGNIYD as Director and Vice Chancellor.',
+            'icon' => 'glyphicon-globe',
+        ],
+        [
+            'title' => 'Sri. D. S. Ram Viji',
+            'meta' => 'Economics · 1975-1983',
+            'body' => 'Chairman and Managing Director of Hindesa Yarns Pvt. Ltd.',
+            'icon' => 'glyphicon-briefcase',
+        ],
+        [
+            'title' => 'Adv. S. Leonard Vasanth',
+            'meta' => 'Economics · 1978-1983',
+            'body' => 'Advocate at the Madras High Court, Madurai Bench, and part-time professor at Government Law College, Madras.',
+            'icon' => 'glyphicon-briefcase',
+        ],
+        [
+            'title' => 'Srimathi. Swarna Sankaran',
+            'meta' => 'B.Com. · 1981',
+            'body' => 'Listed as CFO at APSRTC and former Executive Director, Finance at Electronics Corporation of India Limited.',
+            'icon' => 'glyphicon-stats',
+        ],
+        [
+            'title' => 'Dr. C. Retna Raj',
+            'meta' => 'M.Sc. · 1988-1990',
+            'body' => 'Professor at the Indian Institute of Technology Kharagpur.',
+            'icon' => 'glyphicon-education',
+        ],
+        [
+            'title' => 'Dr. B. Ajayan Vinu',
+            'meta' => 'M.Sc. · 1996-1998',
+            'body' => 'Professor at the University of Newcastle, Australia.',
+            'icon' => 'glyphicon-education',
+        ],
+        [
+            'title' => 'Sri. Thomas Franko',
+            'meta' => 'Scott Christian College',
+            'body' => 'President of the Banker Association.',
+            'icon' => 'glyphicon-briefcase',
+        ],
+        [
+            'title' => 'Dr. Sheila Stephen',
+            'meta' => 'Scott Christian College',
+            'body' => 'Recognised as the first woman Vice-Chancellor of Tamil Nadu Physical Education and Sports University.',
+            'icon' => 'glyphicon-education',
+        ],
+        [
+            'title' => 'Sri. A. R. John Kingsly, IAS',
+            'meta' => 'B.Sc. Chemistry · 1992-1995',
+            'body' => 'Served as MD of Madhya Pradesh Industrial Development Corporation and as Secretary for industrial policy and investment promotion.',
+            'icon' => 'glyphicon-globe',
+        ],
+        [
+            'title' => 'Adv. R. Mahesh',
+            'meta' => 'Economics · 1983-1986',
+            'body' => 'Mayor of Nagercoil Municipal Corporation.',
+            'icon' => 'glyphicon-briefcase',
+        ],
+        [
+            'title' => 'Adv. S. Rajesh Kumar, M.L.A.',
+            'meta' => 'Commerce · 1994-1997',
+            'body' => 'Member of the Legislative Assembly.',
+            'icon' => 'glyphicon-briefcase',
+        ],
+        [
+            'title' => 'Er. C. Jebasihamony',
+            'meta' => 'B.Sc. Physics · 1982-1985',
+            'body' => 'Group Head and Scientist G at ISRO, Mahendragiri.',
+            'icon' => 'glyphicon-send',
+        ],
+        [
+            'title' => 'Dr. Rajasingh Johnson',
+            'meta' => 'M.Sc. Zoology',
+            'body' => 'Professor at the University of Tennessee Health Center, Knoxville, United States.',
+            'icon' => 'glyphicon-education',
+        ],
+        [
+            'title' => 'Mr. G. Selvakumar',
+            'meta' => 'Tamil · 2003-2006',
+            'body' => 'Journalist with News18 Tamil Nadu.',
+            'icon' => 'glyphicon-bullhorn',
+        ],
+        [
+            'title' => 'Sri. P. Shyaamnikhil',
+            'meta' => 'Economics · B.A. 2010-2013; M.A. 2013-2015; M.Phil. 2015-2016',
+            'body' => 'Became India\'s 85th Grandmaster at the Dubai Police Masters chess tournament.',
+            'icon' => 'glyphicon-star',
+        ],
+        [
+            'title' => 'Ms. Anitha G',
+            'meta' => 'M.Sc. Physics · 2003-2005',
+            'body' => 'Assistant, Joint II, Sub-Registrar Office, Nagercoil.',
+            'icon' => 'glyphicon-briefcase',
+        ],
+        [
+            'title' => 'Mr. Adams',
+            'meta' => 'B.Sc. Physics · 2000-2003',
+            'body' => 'Sun TV anchor and video jockey.',
+            'icon' => 'glyphicon-facetime-video',
+        ],
+        [
+            'title' => 'Mr. Vijay Lal',
+            'meta' => 'M.Sc. Physics · 2002-2004',
+            'body' => 'Senior GIS specialist in geoconsulting; the college page lists Fugro, Anna University and Dubai, UAE.',
+            'icon' => 'glyphicon-globe',
+        ],
+        [
+            'title' => 'Dr. M. Sterlin Leo Hudson',
+            'meta' => 'M.Sc. Physics · 2002-2004',
+            'body' => 'Assistant Professor in Physics at Banaras Hindu University, Varanasi.',
+            'icon' => 'glyphicon-education',
+        ],
+    ];
+}
+
+function featured_alumni_profiles(): array
+{
+    $profiles = array_slice(notable_alumni_profiles(), 0, 5);
+    foreach ($profiles as $index => &$profile) {
+        $profile['slide_index'] = $index;
+        $profile['slide_number'] = $index + 1;
+        $profile['slide_class'] = $index === 0 ? 'featured-alumni-slide is-active' : 'featured-alumni-slide';
+        $profile['slide_label'] = ($index + 1) . ' of ' . count($profiles) . ': ' . $profile['title'];
+        $profile['slide_hidden'] = $index === 0 ? 'false' : 'true';
+        $profile['indicator_class'] = $index === 0 ? 'is-active' : '';
+        $profile['indicator_current'] = $index === 0 ? 'true' : 'false';
+    }
+    unset($profile);
+    return $profiles;
+}
+
+function campus_gallery_images(): array
+{
+    $images = [];
+    for ($index = 1; $index <= 8; $index++) {
+        $images[] = [
+            'image' => 'images/campus-event-' . $index . '.jpg',
+            'image_alt' => 'Scott Christian College campus event photograph ' . $index,
+            'slide_index' => $index - 1,
+            'slide_number' => $index,
+            'slide_class' => $index === 1 ? 'campus-gallery-slide is-active' : 'campus-gallery-slide',
+            'slide_label' => $index . ' of 8: Scott Christian College campus photograph',
+            'slide_hidden' => $index === 1 ? 'false' : 'true',
+            'indicator_class' => $index === 1 ? 'is-active' : '',
+            'indicator_current' => $index === 1 ? 'true' : 'false',
+        ];
+    }
+
+    return $images;
+}
+
+function college_gallery_images(): array
+{
+    $categoryLabels = [
+        'campus' => 'Campus',
+        'library' => 'Library',
+        'cafe' => 'Cafe',
+        'auditorium' => 'Auditorium',
+    ];
+    $makePhoto = static function (
+        string $image,
+        string $title,
+        string $category,
+        string $description,
+        string $imageAlt,
+        string $sourceUrl,
+        string $sourceLabel
+    ) use ($categoryLabels): array {
+        return [
+            'image' => 'images/gallery/' . $image,
+            'title' => $title,
+            'category' => $category,
+            'category_label' => $categoryLabels[$category],
+            'description' => $description,
+            'image_alt' => $imageAlt,
+            'source_url' => $sourceUrl,
+            'source_label' => $sourceLabel,
+        ];
+    };
+
+    $collegeGalleryUrl = 'https://scott.ac.in/gallery-2/';
+    $libraryUrl = 'https://scott.ac.in/library/';
+
+    return [
+        $makePhoto('campus-entrance.webp', 'College entrance', 'campus', 'The entrance gateway at Scott Christian College.', 'Entrance gateway at Scott Christian College', $collegeGalleryUrl, 'Scott Christian College gallery'),
+        $makePhoto('campus-main-block.webp', 'Main campus', 'campus', 'The main academic block and landscaped grounds.', 'Main academic block at Scott Christian College', $collegeGalleryUrl, 'Scott Christian College gallery'),
+        $makePhoto('campus-ceremony.webp', 'College ceremony', 'campus', 'Faculty and guests gathered for a college programme.', 'College faculty and guests at a stage programme', $collegeGalleryUrl, 'Scott Christian College gallery'),
+        $makePhoto('campus-lamp-lighting.webp', 'Lamp lighting', 'campus', 'Guests take part in a ceremonial lamp lighting.', 'Guests at a ceremonial lamp lighting', $collegeGalleryUrl, 'Scott Christian College gallery'),
+        $makePhoto('campus-gathering.webp', 'College gathering', 'campus', 'Students and staff gather for a college event.', 'Students and staff gathered for a college event', $collegeGalleryUrl, 'Scott Christian College gallery'),
+        $makePhoto('foundation-day.webp', 'Foundation Day', 'campus', 'A Foundation Day programme at Scott Christian College.', 'Foundation Day programme at Scott Christian College', $collegeGalleryUrl, 'Scott Christian College gallery'),
+        $makePhoto('campus-day.webp', 'Campus event', 'campus', 'Staff and students meet outside the main college block.', 'Staff and students outside the main college block', $collegeGalleryUrl, 'Scott Christian College gallery'),
+        $makePhoto('campus-seminar.webp', 'College seminar', 'campus', 'A speaker addresses a college gathering.', 'Speaker at a Scott Christian College programme', $collegeGalleryUrl, 'Scott Christian College gallery'),
+        $makePhoto('graduation-ceremony-1.webp', 'Graduation ceremony', 'campus', 'Graduates receive recognition at a college ceremony.', 'Graduates at a Scott Christian College ceremony', $collegeGalleryUrl, 'Scott Christian College gallery'),
+        $makePhoto('graduation-ceremony-2.webp', 'Graduation recognition', 'campus', 'A graduate receives a certificate on stage.', 'Graduate receiving a certificate on stage', $collegeGalleryUrl, 'Scott Christian College gallery'),
+        $makePhoto('graduation-ceremony-3.webp', 'Graduation day', 'campus', 'Students and faculty celebrate graduation day.', 'Students and faculty at graduation day', $collegeGalleryUrl, 'Scott Christian College gallery'),
+        $makePhoto('graduation-ceremony-4.webp', 'Academic celebration', 'campus', 'Faculty and graduates gather for a college celebration.', 'Faculty and graduates at a college celebration', $collegeGalleryUrl, 'Scott Christian College gallery'),
+        $makePhoto('library-reading-room.webp', 'Central library reading room', 'library', 'Reading tables and book collections at the James Duthie Central Library.', 'Reading tables and bookshelves inside the college library', $libraryUrl, 'Scott Christian College library'),
+        $makePhoto('library-reading-area.webp', 'Library reading area', 'library', 'A quiet area for reading and study.', 'Library reading area with book shelves and study tables', $libraryUrl, 'Scott Christian College library'),
+        $makePhoto('library-study-tables.webp', 'Library study tables', 'library', 'Students use the library reading tables.', 'Students studying at library reading tables', $libraryUrl, 'Scott Christian College library'),
+        $makePhoto('library-students-reading.webp', 'Students in the library', 'library', 'Students read and study among the library collections.', 'Students reading in the college library', $libraryUrl, 'Scott Christian College library'),
+        $makePhoto('cafe-seating.webp', 'Cafe seating', 'cafe', 'Illustrative cafe interior photo; this is not a photo of the college cafeteria.', 'Illustrative cafe seating interior, not a Scott Christian College facility', 'https://unsplash.com/photos/a-cozy-cafe-with-tables-and-chairs-is-seen-S92IwDXeLlM', 'Photo by Jun Xian Teh on Unsplash'),
+        $makePhoto('cafe-counter.webp', 'Cafe counter', 'cafe', 'Illustrative cafe counter photo; this is not a photo of the college cafeteria.', 'Illustrative cafe counter interior, not a Scott Christian College facility', 'https://unsplash.com/fr/photos/homme-sur-la-photo-de-caisse-enregistreuse-7zwyUZVrt-U', 'Photo by Matt Hoffman on Unsplash'),
+        $makePhoto('auditorium-seating.webp', 'Auditorium seating', 'auditorium', 'Illustrative auditorium photo; this is not a photo of the college auditorium.', 'Illustrative auditorium seating, not a Scott Christian College facility', 'https://unsplash.com/photos/a-large-auditorium-with-rows-of-red-seats-GenlGZhrmnM', 'Photo by Edwin Petrus on Unsplash'),
+        $makePhoto('auditorium-red-seats.webp', 'Auditorium interior', 'auditorium', 'Illustrative auditorium photo; this is not a photo of the college auditorium.', 'Illustrative auditorium with red seating, not a Scott Christian College facility', 'https://unsplash.com/photos/a-large-auditorium-filled-with-red-seats-and-a-projector-screen-vnjDHgG4zy0', 'Photo by Evan Jeung on Unsplash'),
+    ];
+}
+
 function college_info_pages(): array
 {
     return [
@@ -155,18 +413,19 @@ function college_info_pages(): array
             'action_label' => 'Return to the home page',
         ],
         'alumni' => [
-            'title' => 'Alumni',
+            'title' => 'Notable Alumni',
             'eyebrow' => 'Alumni community',
-            'intro' => 'A local alumni area organized around reports, notable alumni, and opportunities to stay connected with the college.',
-            'notice' => 'Alumni reports, profiles, and contact information have not been imported into this local project.',
-            'cards' => [
-                ['title' => 'Alumni reports', 'body' => 'A place for approved alumni association reports and activities.', 'icon' => 'glyphicon-file'],
-                ['title' => 'Notable alumni', 'body' => 'A locally managed directory can be published after profiles are reviewed and approved.', 'icon' => 'glyphicon-user'],
-                ['title' => 'Stay connected', 'body' => 'Alumni contact and event details are not collected by this development app.', 'icon' => 'glyphicon-envelope'],
-            ],
-            'notice_type' => 'info',
-            'action_route' => 'index',
-            'action_label' => 'Return to the home page',
+            'intro' => 'Explore alumni recognised for contributions in science, education, public service, business and media.',
+            'layout' => 'alumni-directory',
+            'source_url' => 'https://scott.ac.in/alumni/',
+            'cards' => notable_alumni_profiles(),
+        ],
+        'gallery' => [
+            'title' => 'College Gallery',
+            'eyebrow' => 'Campus spaces and college life',
+            'intro' => 'Browse campus views, college events, library spaces, and illustrative cafe and auditorium photos.',
+            'layout' => 'photo-gallery',
+            'cards' => college_gallery_images(),
         ],
         'library' => [
             'title' => 'Library',
