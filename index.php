@@ -247,6 +247,10 @@ if ($path === '/' && $method === 'GET') {
         'departments' => [],
         'featured_alumni' => featured_alumni_profiles(),
         'campus_gallery_images' => campus_gallery_images(),
+        'seo' => seo_context(
+            'Scott Christian College (Autonomous) | Nagercoil',
+            'Explore programmes, departments, admissions, campus life and college services at Scott Christian College (Autonomous), Nagercoil.'
+        ),
     ]);
     exit;
 }
@@ -491,6 +495,11 @@ if ($path === '/leadership' && $method === 'GET') {
     render_template(__DIR__ . '/templates/user/leadership.php', [
         'selected_desk' => $desk,
         'desk' => $desks[$desk],
+        'seo' => seo_context(
+            $desks[$desk]['title'] . ' | Scott Christian College',
+            $desks[$desk]['subtitle'] . '. Read the leadership message and institutional priorities of Scott Christian College (Autonomous), Nagercoil.',
+            '/leadership?desk=' . rawurlencode($desk)
+        ),
     ]);
     exit;
 }
@@ -505,6 +514,11 @@ if ($path === '/administration' && $method === 'GET') {
         'selected_section' => $section,
         'page' => $pages[$section],
         'administration_pages' => $pages,
+        'seo' => seo_context(
+            $pages[$section]['title'] . ' | Scott Christian College',
+            $pages[$section]['summary'],
+            '/administration?section=' . rawurlencode($section)
+        ),
     ]);
     exit;
 }
@@ -526,7 +540,9 @@ if (preg_match('#^/college/([a-z0-9-]+)$#', $path, $match) && $method === 'GET')
     $slug = $match[1];
     if (!array_key_exists($slug, $pages)) {
         http_response_code(404);
-        render_template(__DIR__ . '/templates/user/not-found.php');
+        render_template(__DIR__ . '/templates/user/not-found.php', [
+            'seo' => seo_context('Page Not Found | Scott Christian College', 'The requested page could not be found on the Scott Christian College website.', '/404', false),
+        ]);
         exit;
     }
     if ($slug === 'about') {
@@ -547,6 +563,10 @@ if (preg_match('#^/college/([a-z0-9-]+)$#', $path, $match) && $method === 'GET')
     render_template(__DIR__ . '/templates/user/college-info.php', [
         'page' => $page,
         'flashes' => app_flash(),
+        'seo' => seo_context(
+            $page['title'] . ' | Scott Christian College',
+            $page['intro'] ?? ($page['summary'] ?? $page['title'] . ' at Scott Christian College (Autonomous), Nagercoil.')
+        ),
     ]);
     exit;
 }
@@ -1072,4 +1092,6 @@ if (in_array($path, ['/student-logout', '/staff-logout', '/admin-logout', '/admi
 }
 
 http_response_code(404);
-render_template(__DIR__ . '/templates/user/not-found.php');
+render_template(__DIR__ . '/templates/user/not-found.php', [
+    'seo' => seo_context('Page Not Found | Scott Christian College', 'The requested page could not be found on the Scott Christian College website.', '/404', false),
+]);

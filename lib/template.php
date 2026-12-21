@@ -1,5 +1,42 @@
 <?php
 
+function seo_context(string $title, string $description = '', string $path = '', bool $indexable = true): array
+{
+    $description = trim(preg_replace('/\s+/', ' ', $description));
+    if ($description === '') {
+        $description = 'Scott Christian College (Autonomous), Nagercoil, offers undergraduate and postgraduate programmes and a student-focused campus experience.';
+    }
+    if (strlen($description) > 160) {
+        $description = rtrim(substr($description, 0, 157)) . '...';
+    }
+
+    $host = strtolower(trim((string) ($_SERVER['HTTP_HOST'] ?? 'localhost')));
+    $host = preg_replace('/[^a-z0-9.\-\[\]:]/', '', $host) ?: 'localhost';
+    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+
+    if ($path === '') {
+        $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+    } else {
+        $path = parse_url($path, PHP_URL_PATH) ?: '/';
+    }
+    $path = '/' . ltrim($path, '/');
+    $base = defined('APP_BASE') ? APP_BASE : '';
+    if ($base !== '' && $path !== $base && !str_starts_with($path, $base . '/')) {
+        $path = $base . $path;
+    }
+    $canonical = $scheme . '://' . $host . ($path === '/' ? '/' : rtrim($path, '/'));
+
+    $imagePath = $base . '/static/images/logo.png';
+    return [
+        'title' => $title,
+        'description' => $description,
+        'canonical' => $canonical,
+        'robots' => $indexable ? 'index, follow, max-image-preview:large' : 'noindex, nofollow',
+        'og_type' => 'website',
+        'og_image' => $scheme . '://' . $host . $imagePath,
+    ];
+}
+
 function template_route(string $name, array $args = []): string
 {
     $base = defined('APP_BASE') ? APP_BASE : '';
