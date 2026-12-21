@@ -654,7 +654,10 @@
                 <div class="page-header">
                     <h1>Contact Us</h1>
                 </div>
-
+                <div class="page-body">
+                    <p style="font-weight: bold; font-size: 30px; text-align: center;">Visit our College</p>
+                    <p style="text-align: center; margin: 30px 0; padding: 10px 0; font-size: 16px;">Scott Christian College is an autonomous, co-educational, arts and science college in Nagercoil, Tamil Nadu Run by the Diocese of Kanyakumari of the Church of South India, the college is affiliated with Manonmaniam Sundaranar University, Tirunelveli. The college is located on K.P. Road in Parvathipuram, Nagercoil, Tamil Nadu - 629003.</p>
+                </div>
                 <div class="row">
                     <div class="col-md-5">
                         <div class="panel panel-primary">

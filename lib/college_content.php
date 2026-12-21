@@ -206,9 +206,6 @@ function college_gallery_images(): array
 {
     $categoryLabels = [
         'campus' => 'Campus',
-        'library' => 'Library',
-        'cafe' => 'Cafe',
-        'auditorium' => 'Auditorium',
     ];
     $makePhoto = static function (
         string $image,
@@ -232,8 +229,6 @@ function college_gallery_images(): array
     };
 
     $collegeGalleryUrl = 'https://scott.ac.in/gallery-2/';
-    $libraryUrl = 'https://scott.ac.in/library/';
-
     return [
         $makePhoto('campus-entrance.webp', 'College entrance', 'campus', 'The entrance gateway at Scott Christian College.', 'Entrance gateway at Scott Christian College', $collegeGalleryUrl, 'Scott Christian College gallery'),
         $makePhoto('campus-main-block.webp', 'Main campus', 'campus', 'The main academic block and landscaped grounds.', 'Main academic block at Scott Christian College', $collegeGalleryUrl, 'Scott Christian College gallery'),
@@ -247,14 +242,6 @@ function college_gallery_images(): array
         $makePhoto('graduation-ceremony-2.webp', 'Graduation recognition', 'campus', 'A graduate receives a certificate on stage.', 'Graduate receiving a certificate on stage', $collegeGalleryUrl, 'Scott Christian College gallery'),
         $makePhoto('graduation-ceremony-3.webp', 'Graduation day', 'campus', 'Students and faculty celebrate graduation day.', 'Students and faculty at graduation day', $collegeGalleryUrl, 'Scott Christian College gallery'),
         $makePhoto('graduation-ceremony-4.webp', 'Academic celebration', 'campus', 'Faculty and graduates gather for a college celebration.', 'Faculty and graduates at a college celebration', $collegeGalleryUrl, 'Scott Christian College gallery'),
-        $makePhoto('library-reading-room.webp', 'Central library reading room', 'library', 'Reading tables and book collections at the James Duthie Central Library.', 'Reading tables and bookshelves inside the college library', $libraryUrl, 'Scott Christian College library'),
-        $makePhoto('library-reading-area.webp', 'Library reading area', 'library', 'A quiet area for reading and study.', 'Library reading area with book shelves and study tables', $libraryUrl, 'Scott Christian College library'),
-        $makePhoto('library-study-tables.webp', 'Library study tables', 'library', 'Students use the library reading tables.', 'Students studying at library reading tables', $libraryUrl, 'Scott Christian College library'),
-        $makePhoto('library-students-reading.webp', 'Students in the library', 'library', 'Students read and study among the library collections.', 'Students reading in the college library', $libraryUrl, 'Scott Christian College library'),
-        $makePhoto('cafe-seating.webp', 'Cafe seating', 'cafe', 'Illustrative cafe interior photo; this is not a photo of the college cafeteria.', 'Illustrative cafe seating interior, not a Scott Christian College facility', 'https://unsplash.com/photos/a-cozy-cafe-with-tables-and-chairs-is-seen-S92IwDXeLlM', 'Photo by Jun Xian Teh on Unsplash'),
-        $makePhoto('cafe-counter.webp', 'Cafe counter', 'cafe', 'Illustrative cafe counter photo; this is not a photo of the college cafeteria.', 'Illustrative cafe counter interior, not a Scott Christian College facility', 'https://unsplash.com/fr/photos/homme-sur-la-photo-de-caisse-enregistreuse-7zwyUZVrt-U', 'Photo by Matt Hoffman on Unsplash'),
-        $makePhoto('auditorium-seating.webp', 'Auditorium seating', 'auditorium', 'Illustrative auditorium photo; this is not a photo of the college auditorium.', 'Illustrative auditorium seating, not a Scott Christian College facility', 'https://unsplash.com/photos/a-large-auditorium-with-rows-of-red-seats-GenlGZhrmnM', 'Photo by Edwin Petrus on Unsplash'),
-        $makePhoto('auditorium-red-seats.webp', 'Auditorium interior', 'auditorium', 'Illustrative auditorium photo; this is not a photo of the college auditorium.', 'Illustrative auditorium with red seating, not a Scott Christian College facility', 'https://unsplash.com/photos/a-large-auditorium-filled-with-red-seats-and-a-projector-screen-vnjDHgG4zy0', 'Photo by Evan Jeung on Unsplash'),
     ];
 }
 
@@ -423,7 +410,7 @@ function college_info_pages(): array
         'gallery' => [
             'title' => 'College Gallery',
             'eyebrow' => 'Campus spaces and college life',
-            'intro' => 'Browse campus views, college events, library spaces, and illustrative cafe and auditorium photos.',
+            'intro' => 'Browse campus views and college events at Scott Christian College.',
             'layout' => 'photo-gallery',
             'cards' => college_gallery_images(),
         ],

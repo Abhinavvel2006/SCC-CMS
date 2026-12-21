@@ -12,7 +12,7 @@
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- shared-site-navigation -->
     <main class="role-login-shell" id="main-content" tabindex="-1">
-        <a class="role-login-brand" href="/">
+        <a class="role-login-brand" href="{{ url_for('index') }}">
             <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Scott Christian College">
             <span>
                 <strong>Scott Christian College</strong>
@@ -42,7 +42,7 @@
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">Sign in to Student Portal</button>
             </form>
-            <a class="role-login-back" href="/">&larr; Back to College Website</a>
+            <a class="role-login-back" href="{{ url_for('index') }}">&larr; Back to College Website</a>
         </article>
     </main>
     <!-- shared-site-footer -->

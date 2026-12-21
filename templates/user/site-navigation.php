@@ -19,10 +19,10 @@
                 </a>
 
                 <div class="college-header-meta">
-                    <div class="college-header-contact" aria-label="College contact details">
+                    <div class="college-header-contact" aria-label="College contact details" style="font-size: 14px; font-weight: bold;">
                         <a class="college-contact-link" href="tel:+914652235240">
                             <span class="glyphicon glyphicon-earphone" aria-hidden="true"></span>
-                            <span>04652-235240</span>
+                            <span>04652-235240</span> 
                         </a>
                         <a class="college-contact-link" href="mailto:sccprincipal@yahoo.com">
                             <span class="glyphicon glyphicon-envelope" aria-hidden="true"></span>

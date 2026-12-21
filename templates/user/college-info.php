@@ -54,6 +54,24 @@
                 {% endfor %}
             </div>
             {% else %}
+            {% if page.layout == 'photo-gallery' %}
+            <div class="row local-content-grid college-gallery-grid">
+                {% for card in page.cards %}
+                <div class="col-md-6">
+                    <article class="college-gallery-card">
+                        <div class="college-gallery-media">
+                            <img src="{{ url_for('static', filename=card.image) }}" alt="{{ card.image_alt }}" loading="lazy">
+                        </div>
+                        <div class="college-gallery-copy">
+                            <span class="college-gallery-category">{{ card.category_label }}</span>
+                            <h3>{{ card.title }}</h3>
+                            <p>{{ card.description }}</p>
+                        </div>
+                    </article>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
             <div class="row local-content-grid college-info-grid">
                 {% for card in page.cards %}
                 <div class="col-md-6">
@@ -65,6 +83,7 @@
                 </div>
                 {% endfor %}
             </div>
+            {% endif %}
             {% endif %}
 
             {% if page.action_url %}

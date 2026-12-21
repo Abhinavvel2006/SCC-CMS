@@ -64,7 +64,7 @@
                                 Secure Login
                             </button>
                         </form>
-                        <a class="admin-login-back" href="/">&larr; Back to College Website</a>
+                        <a class="admin-login-back" href="{{ url_for('index') }}">&larr; Back to College Website</a>
                     </div>
                 </article>
             </div>
