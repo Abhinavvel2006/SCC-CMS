@@ -2275,6 +2275,20 @@ button {
     min-height: 100vh;
 }
 
+body.admin-dashboard {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overflow-anchor: none;
+}
+
+body.admin-dashboard .layout {
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
 .mobile-navbar {
     display: none;
     margin-bottom: 0;
@@ -2342,10 +2356,20 @@ button {
     gap: 14px;
     width: clamp(205px, 16vw, 290px);
     height: 100vh;
+    height: 100dvh;
     padding: 24px 16px 24px;
-    overflow-y: auto;
+    overflow: hidden;
     background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
     color: #fff;
+}
+
+.sidebar > .nav-links {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
 }
 
 .brand {
@@ -2386,6 +2410,22 @@ button {
 .nav-group {
     display: flex;
     flex-direction: column;
+}
+
+.nav-main .nav-link {
+    min-height: 42px;
+}
+
+.action-stack form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.action-stack form .form-control {
+    min-width: 120px;
+    max-width: 180px;
 }
 
 .nav-links,
@@ -2475,8 +2515,13 @@ button {
 
 .main,
 .student-main {
+    width: auto;
+    max-width: none;
+    min-width: 0;
     padding: 28px clamp(20px, 2vw, 32px);
     margin-left: clamp(205px, 16vw, 290px);
+    min-height: 100vh;
+    min-height: 100dvh;
 }
 
 .login-main {
@@ -2490,10 +2535,21 @@ button {
 
 .content-section {
     display: none;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .content-section.active-section {
     display: block;
+    position: relative;
+    top: 0;
+    left: 0;
+}
+
+body.admin-dashboard .flash-messages {
+    margin-left: clamp(205px, 16vw, 290px);
+    width: calc(100% - clamp(205px, 16vw, 290px));
 }
 
 .page-shell {
@@ -3288,6 +3344,24 @@ button {
 @media (max-width: 860px) {
     .mobile-navbar {
         display: block;
+        position: sticky;
+        top: 0;
+        z-index: 1040;
+    }
+
+    body.admin-dashboard .flash-messages {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .mobile-navbar .mobile-menu.in,
+    .mobile-navbar .mobile-menu.collapsing {
+        max-height: calc(100vh - 58px);
+        max-height: calc(100dvh - 58px);
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
     }
 
     .college-header-meta{
@@ -3301,6 +3375,8 @@ button {
     .main,
     .student-main,
     .login-main {
+        width: 100%;
+        max-width: 100%;
         margin-left: 0;
         padding: 18px;
     }

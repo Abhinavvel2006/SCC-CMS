@@ -89,3 +89,12 @@ CREATE TABLE IF NOT EXISTS college_updates (
     published_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_college_updates_published (published_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS principal_information (
+    principal_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    principal_name VARCHAR(150) NOT NULL,
+    designation VARCHAR(150) NOT NULL,
+    profile TEXT NULL,
+    information TEXT NULL,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

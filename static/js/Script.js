@@ -74,6 +74,33 @@ window.addEventListener('hashchange', function () {
 
 // admin section
 (function () {
+    function resetAdminPageScroll() {
+        if (!document.body || !document.body.classList.contains("admin-dashboard")) {
+            return;
+        }
+
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+        window.scrollTo(0, 0);
+    }
+
+    if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        resetAdminPageScroll();
+        window.requestAnimationFrame(resetAdminPageScroll);
+        window.setTimeout(resetAdminPageScroll, 50);
+    });
+
+    window.addEventListener("pageshow", resetAdminPageScroll);
+    window.addEventListener("beforeunload", function () {
+        if (document.body && document.body.classList.contains("admin-dashboard")) {
+            document.documentElement.scrollTop = 0;
+            document.body.scrollTop = 0;
+        }
+    });
 
     var mobileSidebar = document.getElementById("mobileSidebarNav");
 
@@ -90,6 +117,12 @@ window.addEventListener('hashchange', function () {
     navLinks.forEach(function (link) {
 
         link.addEventListener("click", function () {
+            window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: "auto"
+            });
+            window.setTimeout(resetAdminPageScroll, 0);
 
             if (
                 mobileSidebar &&

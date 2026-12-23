@@ -60,6 +60,20 @@ function ensure_staff_accounts_table(): void
     );
 }
 
+function ensure_principal_information_table(): void
+{
+    db()->exec(
+        "CREATE TABLE IF NOT EXISTS principal_information (
+            principal_id INT AUTO_INCREMENT PRIMARY KEY,
+            principal_name VARCHAR(150) NOT NULL,
+            designation VARCHAR(150) NOT NULL,
+            profile TEXT,
+            information TEXT,
+            updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        )"
+    );
+}
+
 function ensure_student_setup_tokens_table(): void
 {
     db()->exec(
@@ -393,28 +407,63 @@ if ($path === '/student-logout' && $method === 'POST') {
 if ($path === '/admin-login') {
     if ($method === 'POST') {
         require_csrf_token();
-        try {
-            $stmt = db()->prepare(
-                'SELECT admin_username, admin_password_hash FROM admin WHERE admin_username = ? AND is_active = 1'
-            );
-            $username = trim($_POST['admin_username'] ?? '');
-            $password = (string) ($_POST['admin_password'] ?? '');
-            $stmt->execute([$username]);
-            $admin = $stmt->fetch();
-            if ($admin && !empty($admin['admin_password_hash']) && password_verify($password, $admin['admin_password_hash'])) {
-                rotate_session_id();
-                clear_other_role_sessions('admin');
-                $_SESSION['admin_logged_in'] = true;
-                $_SESSION['admin_username'] = $admin['admin_username'];
-                redirect(auth_redirect_target('admin', '/admin'));
-            }
-            flash('Administrator username or password is incorrect.', 'danger');
-            redirect('/admin-login');
-        } catch (Throwable $error) {
-            error_log('Admin login error: ' . $error->getMessage());
-            flash('Administrator sign-in could not be completed. Please try again.', 'danger');
-            redirect('/admin-login');
+    try {
+        $username = trim($_POST['admin_username'] ?? '');
+        $password = (string) ($_POST['admin_password'] ?? '');
+
+        $stmt = db()->prepare(
+            'SELECT admin_username, admin_password
+            FROM admin
+            WHERE admin_username = ?'
+        );
+
+    $stmt->execute([$username]);
+    $admin = $stmt->fetch();
+
+    $authenticated = false;
+
+    if ($admin) {
+        $storedPassword = (string) $admin['admin_password'];
+
+        // Support existing hashed passwords.
+        if (password_verify($password, $storedPassword)) {
+            $authenticated = true;
         }
+        // Support legacy plaintext passwords and upgrade them.
+        elseif (hash_equals($storedPassword, $password)) {
+            $newHash = password_hash($password, PASSWORD_DEFAULT);
+
+            $update = db()->prepare(
+                'UPDATE admin
+                 SET admin_password = ?
+                 WHERE admin_username = ?'
+            );
+
+            $update->execute([$newHash, $username]);
+            $authenticated = true;
+        }
+    }
+
+    if ($authenticated) {
+        rotate_session_id();
+        clear_other_role_sessions('admin');
+
+        $_SESSION['admin_logged_in'] = true;
+        $_SESSION['admin_username'] = $admin['admin_username'];
+
+        redirect(auth_redirect_target('admin', '/admin'));
+    }
+
+        flash('Administrator username or password is incorrect.', 'danger');
+        redirect('/admin-login');
+
+    } catch (Throwable $error) {
+        error_log('Admin login error: ' . $error->getMessage());
+
+        flash('Administrator sign-in could not be completed. Please try again.', '  danger');
+        redirect('/admin-login');
+    }
+
     }
     if ($method !== 'GET') {
         http_response_code(405);
@@ -653,7 +702,19 @@ if ($path === '/account/setup') {
 if ($path === '/admin' && $method === 'GET') {
     require_admin();
     $section = $_GET['section'] ?? 'application';
-    if (!in_array($section, ['application', 'student_admission', 'all_student', 'college_updates'], true)) {
+    if (!in_array($section, [
+        'application',
+        'student_admission',
+        'all_student',
+        'college_updates',
+        'principal_information',
+        'staff_management',
+        'department_management',
+        'academic_management',
+        'reports',
+        'fees_management',
+        'settings',
+    ], true)) {
         $section = 'application';
     }
 
@@ -733,6 +794,41 @@ if ($path === '/admin' && $method === 'GET') {
     }
     unset($update);
 
+    ensure_staff_accounts_table();
+    $staffAccounts = $pdo->query(
+        'SELECT staff_id, username, staff_name, is_active
+         FROM staff_account
+         ORDER BY is_active DESC, staff_name, username'
+    )->fetchAll();
+
+    ensure_principal_information_table();
+    $principalInformation = $pdo->query(
+        'SELECT principal_name, designation, profile, information
+         FROM principal_information
+         ORDER BY principal_id DESC
+         LIMIT 1'
+    )->fetch();
+    if (!$principalInformation) {
+        $principalInformation = [
+            'principal_name' => 'Dr. J. G. Duresh',
+            'designation' => 'Principal-in-Charge',
+            'profile' => 'Academic leader committed to quality education, research and holistic student development.',
+            'information' => 'Update the principal profile and public information from this page.',
+        ];
+    }
+
+    $departmentStats = $pdo->query(
+        "SELECT d.department_id, d.department_name,
+                COUNT(sd.student_id) AS student_count
+         FROM department d
+         LEFT JOIN student_detail sd ON sd.department_id = d.department_id
+         GROUP BY d.department_id, d.department_name
+         ORDER BY d.department_name"
+    )->fetchAll();
+    $totalStudentCount = (int) $pdo->query('SELECT COUNT(*) AS total FROM student_detail')->fetch()['total'];
+    $totalDepartmentCount = (int) $pdo->query('SELECT COUNT(*) AS total FROM department')->fetch()['total'];
+    $totalUpdateCount = count($collegeUpdates);
+
     render_template(__DIR__ . '/templates/Admin/admin.php', [
         'section' => $section,
         'total_applicant' => $totalApplicant,
@@ -752,6 +848,13 @@ if ($path === '/admin' && $method === 'GET') {
         'selected_student_status' => $studentStatus,
         'selected_student_joined_date' => $studentJoinedDate,
         'college_updates' => $collegeUpdates,
+        'staff_accounts' => $staffAccounts,
+        'principal_information' => $principalInformation,
+        'department_stats' => $departmentStats,
+        'total_student' => $totalStudentCount,
+        'total_department' => $totalDepartmentCount,
+        'total_update' => $totalUpdateCount,
+        'admin_username' => $_SESSION['admin_username'] ?? '',
         'flashes' => app_flash(),
     ]);
     exit;
@@ -1052,6 +1155,75 @@ if (preg_match('#^/admin/college-updates/(\\d+)/delete$#', $path, $matches) && $
     redirect('/admin?section=college_updates');
 }
 
+if ($path === '/admin/principal-information' && $method === 'POST') {
+    require_admin();
+    require_csrf_token();
+    try {
+        ensure_principal_information_table();
+        $name = trim((string) ($_POST['principal_name'] ?? ''));
+        $designation = trim((string) ($_POST['designation'] ?? ''));
+        $profile = trim((string) ($_POST['profile'] ?? ''));
+        $information = trim((string) ($_POST['information'] ?? ''));
+        if ($name === '' || strlen($name) > 150 || strlen($designation) > 150 || strlen($profile) > 10000 || strlen($information) > 10000) {
+            throw new InvalidArgumentException('Principal information fields failed validation');
+        }
+        db()->exec('DELETE FROM principal_information');
+        $stmt = db()->prepare(
+            'INSERT INTO principal_information (principal_name, designation, profile, information)
+             VALUES (?, ?, ?, ?)'
+        );
+        $stmt->execute([$name, $designation, $profile, $information]);
+        flash('Principal information updated successfully.', 'success');
+    } catch (Throwable $error) {
+        error_log('Principal information update error: ' . $error->getMessage());
+        flash('Could not update the principal information.', 'danger');
+    }
+    redirect('/admin?section=principal_information');
+}
+
+if ($path === '/admin/departments' && $method === 'POST') {
+    require_admin();
+    require_csrf_token();
+    try {
+        $name = trim((string) ($_POST['department_name'] ?? ''));
+        if ($name === '' || strlen($name) > 100) {
+            throw new InvalidArgumentException('Department name failed validation');
+        }
+        $pdo = db();
+        $exists = $pdo->prepare('SELECT department_id FROM department WHERE LOWER(department_name) = LOWER(?)');
+        $exists->execute([$name]);
+        if ($exists->fetch()) {
+            throw new RuntimeException('Department already exists');
+        }
+        $nextId = (int) $pdo->query('SELECT COALESCE(MAX(department_id), 0) + 1 FROM department')->fetchColumn();
+        $stmt = $pdo->prepare('INSERT INTO department (department_id, department_name) VALUES (?, ?)');
+        $stmt->execute([$nextId, $name]);
+        flash('Department added successfully.', 'success');
+    } catch (Throwable $error) {
+        error_log('Department create error: ' . $error->getMessage());
+        flash('Could not add the department.', 'danger');
+    }
+    redirect('/admin?section=department_management');
+}
+
+if (preg_match('#^/admin/departments/(\\d+)/update$#', $path, $matches) && $method === 'POST') {
+    require_admin();
+    require_csrf_token();
+    try {
+        $name = trim((string) ($_POST['department_name'] ?? ''));
+        if ($name === '' || strlen($name) > 100) {
+            throw new InvalidArgumentException('Department name failed validation');
+        }
+        $stmt = db()->prepare('UPDATE department SET department_name = ? WHERE department_id = ?');
+        $stmt->execute([$name, (int) $matches[1]]);
+        flash('Department updated successfully.', 'success');
+    } catch (Throwable $error) {
+        error_log('Department update error: ' . $error->getMessage());
+        flash('Could not update the department.', 'danger');
+    }
+    redirect('/admin?section=department_management');
+}
+
 if ($path === '/admin/staff-account' && $method === 'POST') {
     require_admin();
     require_csrf_token();
@@ -1073,7 +1245,59 @@ if ($path === '/admin/staff-account' && $method === 'POST') {
         error_log('Staff account creation error: ' . $error->getMessage());
         flash('Could not create the staff account.', 'danger');
     }
-    redirect('/admin?section=college_updates');
+    redirect('/admin?section=staff_management');
+}
+
+if (preg_match('#^/admin/staff/(\\d+)/update$#', $path, $matches) && $method === 'POST') {
+    require_admin();
+    require_csrf_token();
+    try {
+        $name = trim((string) ($_POST['staff_name'] ?? ''));
+        $username = trim((string) ($_POST['staff_username'] ?? ''));
+        if ($name === '' || $username === '' || strlen($name) > 150 || strlen($username) > 100) {
+            throw new InvalidArgumentException('Staff account fields failed validation');
+        }
+        $stmt = db()->prepare('UPDATE staff_account SET staff_name = ?, username = ? WHERE staff_id = ?');
+        $stmt->execute([$name, $username, (int) $matches[1]]);
+        flash('Staff account updated successfully.', 'success');
+    } catch (Throwable $error) {
+        error_log('Staff account update error: ' . $error->getMessage());
+        flash('Could not update the staff account.', 'danger');
+    }
+    redirect('/admin?section=staff_management');
+}
+
+if (preg_match('#^/admin/staff/(\\d+)/reset-password$#', $path, $matches) && $method === 'POST') {
+    require_admin();
+    require_csrf_token();
+    try {
+        $password = (string) ($_POST['staff_password'] ?? '');
+        if (strlen($password) < 12) {
+            throw new InvalidArgumentException('Staff password failed validation');
+        }
+        $stmt = db()->prepare('UPDATE staff_account SET password_hash = ? WHERE staff_id = ?');
+        $stmt->execute([password_hash($password, PASSWORD_DEFAULT), (int) $matches[1]]);
+        flash('Staff password reset successfully.', 'success');
+    } catch (Throwable $error) {
+        error_log('Staff password reset error: ' . $error->getMessage());
+        flash('Could not reset the staff password.', 'danger');
+    }
+    redirect('/admin?section=staff_management');
+}
+
+if (preg_match('#^/admin/staff/(\\d+)/(activate|deactivate)$#', $path, $matches) && $method === 'POST') {
+    require_admin();
+    require_csrf_token();
+    try {
+        $isActive = $matches[2] === 'activate' ? 1 : 0;
+        $stmt = db()->prepare('UPDATE staff_account SET is_active = ? WHERE staff_id = ?');
+        $stmt->execute([$isActive, (int) $matches[1]]);
+        flash($isActive ? 'Staff account activated.' : 'Staff account deactivated.', 'success');
+    } catch (Throwable $error) {
+        error_log('Staff account status error: ' . $error->getMessage());
+        flash('Could not update the staff account status.', 'danger');
+    }
+    redirect('/admin?section=staff_management');
 }
 
 if (in_array($path, ['/admin-logout', '/admin_logout'], true) && $method === 'POST') {
